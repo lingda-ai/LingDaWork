@@ -95,12 +95,9 @@ git log --oneline
 ## 5. Gitee 首发记录（已完成）
 
 1. 已新建公开仓 `linzhengtong/LingDaWork-Community`，未勾选自动初始化。
-2. 已将干净 `public-release` 分支推送到公开仓 `main`；公开仓首个提交 `ac0d88ff`，当前 `main` 为 `c8ca3126`。
-3. 已创建 Release `v0.1.0`，release id `1481179`，tag `v0.1.0`。
-4. 已上传并匿名下载校验：
-   - `lingdawork-0.1.0-py3-none-any.whl` — `d42de217b780917ff64357d0ceedd29af9e89c824d874b8d7ba5dcc81b848c7f`
-   - `lingdawork-0.1.0.tar.gz` — `a6a87870f5d7061c29e8bd475e5094b3af36b3e14d6a7b8d9360b755e1a70cdc`
-   - `SHA256SUMS.txt`
+2. 已将干净 `public-release` 分支推送到公开仓 `main`；公开仓首个提交 `ac0d88ff`，当前 `main` 为 `4dc12bae`。
+3. 已创建 Release `v0.1.0`（tag `v0.1.0`），以 Gitee Release 页面为准。
+4. 已上传 `lingdawork-0.1.0-py3-none-any.whl`、`lingdawork-0.1.0.tar.gz`、`SHA256SUMS.txt`，并完成匿名下载校验；校验和以 Release 附件 `SHA256SUMS.txt` 为准。
 5. 已确认 `LICENSE`、`NOTICE`、`TRADEMARK.md`、`SECURITY.md`、`CONTRIBUTING.md` 可从公开仓首页访问。
 6. 已切换仓库可见性并为公开状态；未登录访问 README 返回 HTTP 200。
 
