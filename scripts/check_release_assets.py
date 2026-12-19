@@ -38,8 +38,8 @@ ASSET_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".webm", ".svg", ".ico", ".i
 LEGACY_MANIFEST = Path(__file__).with_name("legacy_octop_assets.json")
 
 PUBLIC_URL_WARNINGS = (
-    ("README.md", "https://gitee.com/linzhengtong/LingDaWork"),
-    ("README_CN.md", "https://gitee.com/linzhengtong/LingDaWork"),
+    ("README.md", "https://gitee.com/linzhengtong/LingDaWork-Community"),
+    ("README_CN.md", "https://gitee.com/linzhengtong/LingDaWork-Community"),
     ("README.md", "https://github.com/lingdaai/LingDaWork"),
     ("README_CN.md", "https://github.com/lingdaai/LingDaWork"),
     ("README.md", "https://pypi.org/project/lingdawork/"),

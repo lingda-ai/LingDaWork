@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="https://www.python.org/downloads/"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
-  <a href="https://gitee.com/linzhengtong/LingDaWork/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
-  <a href="https://gitee.com/linzhengtong/LingDaWork/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange" /></a>
+  <a href="https://gitee.com/linzhengtong/LingDaWork-Community/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
+  <a href="https://gitee.com/linzhengtong/LingDaWork-Community/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange" /></a>
   <a href="https://pypi.org/project/lingdawork/"><img src="https://img.shields.io/pypi/v/lingdawork" alt="PyPI" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
-  <a href="https://gitee.com/linzhengtong/LingDaWork"><img alt="Gitee" src="https://img.shields.io/badge/Gitee-LingDaWork-c71d23" /></a>
+  <a href="https://gitee.com/linzhengtong/LingDaWork-Community"><img alt="Gitee" src="https://img.shields.io/badge/Gitee-LingDaWork-c71d23" /></a>
 </p>
 
 <p align="center">
@@ -224,7 +224,7 @@ curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash 
 
 See [scripts/README.md](scripts/README.md) for all install options (`--version`, `--from-source`, `--mirror`, Windows flags).
 
-**Desktop app** (GUI, no terminal) — grab the artifact for your platform from [Gitee Releases](https://gitee.com/linzhengtong/LingDaWork/releases/latest):
+**Desktop app** (GUI, no terminal) — grab the artifact for your platform from [Gitee Releases](https://gitee.com/linzhengtong/LingDaWork-Community/releases/latest):
 
 | Platform | Artifact |
 |----------|----------|

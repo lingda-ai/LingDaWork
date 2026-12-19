@@ -8,7 +8,7 @@
 
 | 决策 | 结果 |
 |---|---|
-| 主仓平台 | Gitee 为主仓：`https://gitee.com/linzhengtong/LingDaWork`；GitHub 仅作镜像 |
+| 主仓平台 | Gitee 为主仓：`https://gitee.com/linzhengtong/LingDaWork-Community`；GitHub 仅作镜像 |
 | 公开方式 | 新建公开仓，不直接翻转现有私有仓 |
 | 版本号 | 独立起版 `0.1.0`，不再沿用上游 `1.0.3b12` |
 | 品牌 | 已替换为原创红色互锁 Logo；mascot 降级为 Logo mark |

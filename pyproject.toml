@@ -112,7 +112,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://lingdawork.com"
-Repository = "https://gitee.com/linzhengtong/LingDaWork"
+Repository = "https://gitee.com/linzhengtong/LingDaWork-Community"
 Upstream = "https://github.com/TencentCloud/Octop"
 Documentation = "https://lingdawork.com/docs"
 
