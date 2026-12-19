@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="LingDaWork">
+  <defs><linearGradient id="ldw-red-vdark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FF7A6E"/><stop offset="0.46" stop-color="#F04438"/><stop offset="1" stop-color="#C81E14"/>
+  </linearGradient></defs>
+  <g transform="translate(210 40) scale(0.3515625)">
+    <rect width="512" height="512" rx="116" fill="url(#ldw-red-vdark)"/>
+    <g transform="rotate(-45 256 256)"><rect x="46" y="214" width="420" height="84" rx="42" fill="#FFFFFF"/></g>
+    <g transform="rotate(45 256 256)" opacity="0.82"><rect x="46" y="214" width="420" height="84" rx="42" fill="#FFFFFF"/></g>
+    <circle cx="256" cy="256" r="38" fill="#C81E14"/>
+  </g>
+  <text x="300" y="330" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans',Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="-3" fill="#FFFFFF">LingDa<tspan font-weight="500" fill="#D0D5DD">Work</tspan></text>
+  <text x="300" y="382" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans',Arial,sans-serif" font-size="24" font-weight="500" letter-spacing="4" fill="#98A2B3">灵搭 · 自托管 AI 工作台</text>
+</svg>

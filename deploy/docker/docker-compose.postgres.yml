@@ -1,0 +1,42 @@
+# =============================================================================
+# Local PostgreSQL (+ pgvector) for LingDaWork dual-backend development / tests
+#
+# From repo root:
+#   docker compose -f deploy/docker/docker-compose.postgres.yml up -d
+#   docker compose -f deploy/docker/docker-compose.postgres.yml down
+#
+# Connection (default):
+#   postgresql://lingdawork:lingdawork@127.0.0.1:5432/lingdawork
+#
+# For pytest / LingDaWork:
+#   export LINGDAWORK_TEST_DATABASE_URL='postgresql://lingdawork:lingdawork@127.0.0.1:5432/lingdawork'
+#   export LINGDAWORK_DATABASE_URL='postgresql://lingdawork:lingdawork@127.0.0.1:5432/lingdawork'
+#
+# Init layers (ADR 002):
+#   - Control-plane schema → LingDaWork migrate (NNN_*.pg.sql), not this compose
+#   - CREATE EXTENSION vector → postgres/init-vector.sql (initdb.d only)
+#   - Agent memory tables → octop-memory at runtime
+# =============================================================================
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: lingdawork-postgres
+    restart: unless-stopped
+    ports:
+      - "${LINGDAWORK_PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${LINGDAWORK_PG_USER:-lingdawork}
+      POSTGRES_PASSWORD: ${LINGDAWORK_PG_PASSWORD:-lingdawork}
+      POSTGRES_DB: ${LINGDAWORK_PG_DB:-lingdawork}
+    volumes:
+      - lingdawork_pgdata:/var/lib/postgresql/data
+      - ./postgres/init-vector.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lingdawork_pgdata:

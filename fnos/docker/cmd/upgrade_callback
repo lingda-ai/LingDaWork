@@ -1,0 +1,39 @@
+#!/bin/bash
+#
+# LingDaWork — 升级后回调
+# 升级会重装包内向导文件（wizard/config 恢复成带占位符的模板），
+# 这里用现有 docker/.env 的用户名重新渲染「设置」窗口，
+# 并确认应急备份 lingdawork-login.txt 存在（不覆盖用户已在 Web 内修改的密码，
+# 仅在备份缺失时按 .env 重建）。新版镜像由应用中心拉取并重建容器。
+#
+set -euo pipefail
+
+_LINGDAWORK_COMMON="$(dirname "$0")/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] || _LINGDAWORK_COMMON="/var/apps/lingdawork/cmd/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] && source "$_LINGDAWORK_COMMON"
+
+ENV_FILE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/docker/.env"
+# 升级会替换 target/，先从 @appdata 恢复 .env，再挂回 data-share 并迁旧目录。
+DATA_DIR="$(lingdawork_prepare_docker_persist "$ENV_FILE")"
+mkdir -p "$DATA_DIR"
+
+ADMIN_USER="$(lingdawork_env_get "$ENV_FILE" LINGDAWORK_ADMIN_USERNAME)"
+ADMIN_PASS="$(lingdawork_env_get "$ENV_FILE" LINGDAWORK_DEFAULT_PASSWORD)"
+ADMIN_DISPLAY="$(lingdawork_env_get "$ENV_FILE" LINGDAWORK_ADMIN_DISPLAY_NAME)"
+ADMIN_EMAIL="$(lingdawork_env_get "$ENV_FILE" LINGDAWORK_ADMIN_EMAIL)"
+[ -n "$ADMIN_USER" ] || ADMIN_USER="admin"
+
+if [ -n "$ADMIN_PASS" ]; then
+    # 「设置」窗口用户名刷新
+    WIZARD_TEMPLATE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/wizard/config.template"
+    WIZARD_DIR="$(dirname "${TRIM_APPDEST:-/var/apps/lingdawork/target}")/wizard"
+    [ -f "$WIZARD_TEMPLATE" ] || WIZARD_TEMPLATE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/../wizard/config"
+    lingdawork_render_config_wizard "$WIZARD_TEMPLATE" "$WIZARD_DIR" "$ADMIN_USER" "$ADMIN_PASS" "$DATA_DIR"
+    # 回落备份缺失时按 .env 重建（存在则不动，尊重用户在 Web 内改过的密码）
+    if [ ! -f "${DATA_DIR}/lingdawork-login.txt" ]; then
+        lingdawork_write_login_file "$DATA_DIR" "$ADMIN_USER" "$ADMIN_PASS" 8088
+    fi
+    lingdawork_write_fnos_bootstrap "$DATA_DIR" "$ADMIN_USER" "$ADMIN_PASS" "$ADMIN_DISPLAY" "$ADMIN_EMAIL"
+fi
+
+exit 0

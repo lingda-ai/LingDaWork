@@ -1,0 +1,99 @@
+# =============================================================================
+# Lab: one PostgreSQL and two LingDaWork processes with separate data directories.
+#
+# From the repository root:
+#   LINGDAWORK_DEFAULT_PASSWORD='<8+ chars, letters and digits>' \
+#     docker compose -f deploy/docker/docker-compose.cluster.yml up -d
+#
+# Host ports 8088 and 8089 both serve the same database. They are for checking
+# that two processes share one control plane. Production traffic should enter
+# through one sticky proxy (cookie affinity, long WebSocket timeout), not
+# through these two ports directly.
+#
+# Do not mount one volume on both LingDaWork services. Local workspace files and
+# the Feishu dedup database are single-writer.
+# =============================================================================
+
+services:
+  lingdawork-a:
+    image: ghcr.io/lingdaai/lingdawork:latest
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    volumes:
+      - lingdawork_a:/data/.lingdawork
+    environment:
+      - HOME=/data
+      - LINGDAWORK_HOME=/data/.lingdawork
+      - LINGDAWORK_BIND_HOST=0.0.0.0
+      - LINGDAWORK_PORT=8088
+      - LINGDAWORK_DEFAULT_PASSWORD=${LINGDAWORK_DEFAULT_PASSWORD:?set an admin password of at least 8 characters with letters and digits}
+      - LINGDAWORK_ADMIN_USERNAME=${LINGDAWORK_ADMIN_USERNAME:-admin}
+      - LINGDAWORK_DEFAULT_TIMEZONE=${LINGDAWORK_DEFAULT_TIMEZONE:-Asia/Shanghai}
+      - LINGDAWORK_CORS_ORIGINS=${LINGDAWORK_CORS_ORIGINS:-}
+      - LINGDAWORK_DATABASE_DRIVER=postgresql
+      - LINGDAWORK_DATABASE_HOST=postgres
+      - LINGDAWORK_DATABASE_PORT=5432
+      - LINGDAWORK_DATABASE_NAME=${LINGDAWORK_PG_DB:-lingdawork}
+      - LINGDAWORK_DATABASE_USER=${LINGDAWORK_PG_USER:-lingdawork}
+      - LINGDAWORK_DATABASE_PASSWORD=${LINGDAWORK_PG_PASSWORD:-lingdawork}
+      - LINGDAWORK_DATABASE_URL=${LINGDAWORK_DATABASE_URL:-}
+
+  lingdawork-b:
+    image: ghcr.io/lingdaai/lingdawork:latest
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8089:8088"
+    volumes:
+      - lingdawork_b:/data/.lingdawork
+    environment:
+      - HOME=/data
+      - LINGDAWORK_HOME=/data/.lingdawork
+      - LINGDAWORK_BIND_HOST=0.0.0.0
+      - LINGDAWORK_PORT=8088
+      - LINGDAWORK_DEFAULT_PASSWORD=${LINGDAWORK_DEFAULT_PASSWORD:?set an admin password of at least 8 characters with letters and digits}
+      - LINGDAWORK_ADMIN_USERNAME=${LINGDAWORK_ADMIN_USERNAME:-admin}
+      - LINGDAWORK_DEFAULT_TIMEZONE=${LINGDAWORK_DEFAULT_TIMEZONE:-Asia/Shanghai}
+      - LINGDAWORK_CORS_ORIGINS=${LINGDAWORK_CORS_ORIGINS:-}
+      - LINGDAWORK_DATABASE_DRIVER=postgresql
+      - LINGDAWORK_DATABASE_HOST=postgres
+      - LINGDAWORK_DATABASE_PORT=5432
+      - LINGDAWORK_DATABASE_NAME=${LINGDAWORK_PG_DB:-lingdawork}
+      - LINGDAWORK_DATABASE_USER=${LINGDAWORK_PG_USER:-lingdawork}
+      - LINGDAWORK_DATABASE_PASSWORD=${LINGDAWORK_PG_PASSWORD:-lingdawork}
+      - LINGDAWORK_DATABASE_URL=${LINGDAWORK_DATABASE_URL:-}
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${LINGDAWORK_PG_USER:-lingdawork}
+      POSTGRES_PASSWORD: ${LINGDAWORK_PG_PASSWORD:-lingdawork}
+      POSTGRES_DB: ${LINGDAWORK_PG_DB:-lingdawork}
+    volumes:
+      - lingdawork_pgdata:/var/lib/postgresql/data
+      - ./postgres/init-vector.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lingdawork_a:
+  lingdawork_b:
+  lingdawork_pgdata:

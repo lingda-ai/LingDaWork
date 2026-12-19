@@ -1,0 +1,79 @@
+#!/bin/bash
+#
+# LingDaWork — 安装后回调
+#
+# 安装向导只收集用户自己设的管理员账号（用户名 / 密码确认，显示名与邮箱可选）。
+# 凭据写入 .env、data-share 引导文件与 lingdawork-login.txt，供容器首次 init / 改密。
+#
+set -euo pipefail
+
+# 共享函数库（find_python312 / fix_ownership_and_perms / free_lingdawork_ports /
+# lingdawork_generate_password / lingdawork_validate_password / lingdawork_write_login_file /
+# lingdawork_render_config_wizard 等）
+# 打包时由 scripts/build-fpk.sh 注入；仓库内运行无此文件时跳过（函数缺失时再报错）。
+_LINGDAWORK_COMMON="$(dirname "$0")/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] || _LINGDAWORK_COMMON="/var/apps/lingdawork/cmd/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] && source "$_LINGDAWORK_COMMON"
+
+# 释放 LingDaWork 端口（8088=Docker 版，8089=本地版），杀掉残留/孤儿进程，避免重装端口冲突。
+free_lingdawork_ports
+
+ENV_FILE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/docker/.env"
+mkdir -p "$(dirname "$ENV_FILE")"
+
+# 挂飞牛 data-share（TRIM_DATA_SHARE_PATHS），升级/重启都保留；旧 share/ 路径会迁过来。
+DATA_DIR="$(lingdawork_prepare_docker_persist "$ENV_FILE")"
+mkdir -p "$DATA_DIR"
+
+fail_install() {
+    echo "[lingdawork] $1" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>&1 || true
+    echo "[lingdawork] $1" >&2 || true
+    exit 1
+}
+
+# ---------------------------------------------------------------------------
+# 解析向导字段（wizard/install 的 field 名即环境变量名）
+# ---------------------------------------------------------------------------
+ADMIN_USER="$(lingdawork_sanitize_value "${wizard_admin_username:-}")"
+ADMIN_DISPLAY="$(lingdawork_sanitize_value "${wizard_admin_display_name:-}")"
+ADMIN_EMAIL="$(lingdawork_sanitize_value "${wizard_admin_email:-}")"
+WIZARD_PASSWORD="$(lingdawork_sanitize_value "${wizard_admin_password:-}")"
+WIZARD_CONFIRM="$(lingdawork_sanitize_value "${wizard_admin_password_confirm:-}")"
+
+if ! ADMIN_PASS_REASON="$(lingdawork_validate_install_fields "$ADMIN_USER" "$WIZARD_PASSWORD" "$WIZARD_CONFIRM" "$ADMIN_EMAIL" "$ADMIN_DISPLAY" 2>&1)"; then
+    fail_install "$ADMIN_PASS_REASON"
+fi
+ADMIN_PASS="$WIZARD_PASSWORD"
+
+{
+    echo "LINGDAWORK_PORT=8088"
+    echo "LINGDAWORK_BIND_HOST=0.0.0.0"
+    echo "LINGDAWORK_LOG_LEVEL=info"
+    echo "LINGDAWORK_ADMIN_USERNAME=${ADMIN_USER}"
+    echo "LINGDAWORK_DEFAULT_PASSWORD=${ADMIN_PASS}"
+    echo "LINGDAWORK_ADMIN_DISPLAY_NAME=${ADMIN_DISPLAY}"
+    echo "LINGDAWORK_ADMIN_EMAIL=${ADMIN_EMAIL}"
+    echo "TRIM_DATA_SHARE_PATHS=${DATA_DIR}"
+    echo "LINGDAWORK_DATA=${DATA_DIR}"
+} > "$ENV_FILE"
+
+chmod 600 "$ENV_FILE"
+lingdawork_persist_docker_env "$ENV_FILE"
+lingdawork_write_fnos_bootstrap "$DATA_DIR" "$ADMIN_USER" "$ADMIN_PASS" "$ADMIN_DISPLAY" "$ADMIN_EMAIL"
+lingdawork_distribute_docker_env "$ENV_FILE" "$DATA_DIR"
+if [ -f "${DATA_DIR}/.lingdawork/lingdawork.db" ]; then
+    lingdawork_mark_fnos_passwd_pending "$DATA_DIR"
+fi
+echo "[lingdawork] 已写入配置: $ENV_FILE（data-share=${DATA_DIR}）" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>/dev/null || true
+
+# ---------------------------------------------------------------------------
+# 凭据应急备份（lingdawork-login.txt）+ 渲染「设置」窗口用户名
+# ---------------------------------------------------------------------------
+lingdawork_write_login_file "$DATA_DIR" "$ADMIN_USER" "$ADMIN_PASS" 8088
+
+WIZARD_TEMPLATE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/wizard/config.template"
+WIZARD_DIR="$(dirname "${TRIM_APPDEST:-/var/apps/lingdawork/target}")/wizard"
+[ -f "$WIZARD_TEMPLATE" ] || WIZARD_TEMPLATE="${TRIM_APPDEST:-/var/apps/lingdawork/target}/../wizard/config"
+lingdawork_render_config_wizard "$WIZARD_TEMPLATE" "$WIZARD_DIR" "$ADMIN_USER" "$ADMIN_PASS" "$DATA_DIR"
+
+exit 0

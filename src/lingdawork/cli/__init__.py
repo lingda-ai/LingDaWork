@@ -1,0 +1,1 @@
+"""lingdawork CLI package."""

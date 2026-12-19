@@ -1,0 +1,43 @@
+/**
+ * Layout contract for the global antd Spin indicator (LingDaWorkSpinner).
+ * antd sizes and positions its default dot from the `dotSize` token, so every
+ * geometry rule it derives (box, nested-pattern centering, tip gap) has to be
+ * restated from the size variable.
+ */
+
+/* Section-level loading (`size` omitted). */
+.lingdawork-spin {
+  --lingdawork-spinner-size: 20px;
+  --lingdawork-spinner-ring-width: 2px;
+}
+
+/* Full-page waits (`size="large"`): auth gate, route fallback. */
+.lingdawork-spin-lg {
+  --lingdawork-spinner-size: 32px;
+  --lingdawork-spinner-ring-width: 2.5px;
+}
+
+/* `size="small"` marks spins nested in a control — input suffixes, select
+   dropdowns, inline labels. */
+.lingdawork-spin-sm {
+  --lingdawork-spinner-size: 16px;
+  --lingdawork-spinner-ring-width: 1.5px;
+}
+
+.lingdawork-spin .lingdawork-spin-dot {
+  width: var(--lingdawork-spinner-size) !important;
+  height: var(--lingdawork-spinner-size) !important;
+}
+
+.lingdawork-spin-nested-loading .lingdawork-spin .lingdawork-spin-dot {
+  margin: calc(var(--lingdawork-spinner-size) / -2) !important;
+}
+
+/* With a tip, lift the ring and drop the text below it. */
+.lingdawork-spin-nested-loading .lingdawork-spin-show-text .lingdawork-spin-dot {
+  margin-top: calc(var(--lingdawork-spinner-size) / -2 - 12px) !important;
+}
+
+.lingdawork-spin-nested-loading .lingdawork-spin-show-text .lingdawork-spin-text {
+  padding-top: calc(var(--lingdawork-spinner-size) / 2 - 4px) !important;
+}

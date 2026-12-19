@@ -1,0 +1,25 @@
+#!/bin/bash
+#
+# LingDaWork 本地版 — 配置变更前回调
+# 设置窗口只改管理员密码：两栏都空=保持不变；填了则校验一致与密码策略。
+#
+set -euo pipefail
+
+_LINGDAWORK_COMMON="$(dirname "$0")/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] || _LINGDAWORK_COMMON="/var/apps/lingdawork-native/cmd/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] && source "$_LINGDAWORK_COMMON"
+
+fail_config() {
+    echo "[lingdawork-native] $1" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>&1 || true
+    echo "[lingdawork-native] $1" >&2 || true
+    exit 1
+}
+
+WIZARD_PASSWORD="$(lingdawork_sanitize_value "${wizard_admin_password:-}")"
+WIZARD_CONFIRM="$(lingdawork_sanitize_value "${wizard_admin_password_confirm:-}")"
+
+if ! REASON="$(lingdawork_validate_optional_password_change "$WIZARD_PASSWORD" "$WIZARD_CONFIRM" 2>&1)"; then
+    fail_config "$REASON"
+fi
+
+exit 0

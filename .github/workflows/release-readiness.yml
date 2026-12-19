@@ -1,0 +1,32 @@
+name: Release readiness
+
+# Manual gate for a public release. Run it on the clean public branch: it also
+# rejects upstream asset paths in history.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Public release audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Private-edition boundary
+        run: make boundary-check
+
+      - name: Brand assets, public links and clean history
+        run: make release-check-strict

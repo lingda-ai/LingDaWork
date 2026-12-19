@@ -1,0 +1,247 @@
+{
+  "note": "SHA256 of upstream Octop artwork that must not ship in a public LingDaWork release.",
+  "assets": [
+    {
+      "sha256": "04f63322f71ccd5d425222704174449b89411596385436b2123d2041e1e5cba4",
+      "paths": [
+        "desktop/src/resources/icon.ico"
+      ]
+    },
+    {
+      "sha256": "0d360022a0ed715599deb7d2cb49e8648c9d7e8228e6a76c4abbce1d34250b30",
+      "paths": [
+        "desktop/src/resources/icon.icns"
+      ]
+    },
+    {
+      "sha256": "0e0e3847e2666c92d8269f8ff4d1f55f46b70ef97fed6fe032fddc6cfcff3898",
+      "paths": [
+        "docs/assets/readme-banner-zh.png"
+      ]
+    },
+    {
+      "sha256": "1efdc58b036d9a84339e30a08444d010a033476ef3781b3ad7944f615635b7f1",
+      "paths": [
+        "docs/assets/lingdawork-logo.svg"
+      ]
+    },
+    {
+      "sha256": "2a3a20351ee116a9fe222f5bcd37aeaa7e294328166d552c1e59d6046952c9da",
+      "paths": [
+        "src/lingdawork/infra/default_theme_preview.png"
+      ]
+    },
+    {
+      "sha256": "2b676518cc24e7c6e0a1d9082a74b0adb4176db9ee73f08c240de67870a5e71d",
+      "paths": [
+        "docs/assets/business-operations-expert.png"
+      ]
+    },
+    {
+      "sha256": "2f706e753516afef41da09d3110c816e05c30b348d150c22c396cd7e61bfd067",
+      "paths": [
+        "desktop/src/resources/dmg-background.jpeg"
+      ]
+    },
+    {
+      "sha256": "30d6291135db0ac45f3083e7057e01fa10a815f7357720d1fd9b208213a16dca",
+      "paths": [
+        "dashboard/public/logo_horizontal_white.png"
+      ]
+    },
+    {
+      "sha256": "3ce03ecdaa8f0803f8cf065c01f4215167bc9739d5e26fbb5cd50c7b0f3bbce1",
+      "paths": [
+        "docs/assets/use-05-cron.png"
+      ]
+    },
+    {
+      "sha256": "4471d0d0c18edf550599bb802e5825c42db9f7eaca3e06b73867c9e4d7bc7d59",
+      "paths": [
+        "docs/assets/overview.png"
+      ]
+    },
+    {
+      "sha256": "48ba7cefe8a9c2e61d4e51d7d1c8a9cdd9be45264f60ecc3c1d58bb20732627e",
+      "paths": [
+        "desktop/src/resources/icon.png"
+      ]
+    },
+    {
+      "sha256": "495951e726c89aa1522d369bc18f69469a666e369c9526c739f1e520c27b2558",
+      "paths": [
+        "docs/assets/deploy-on-lighthouse.png"
+      ]
+    },
+    {
+      "sha256": "4c2def0c592f91a9d43576d915e5f68f91d0b8091bc09e7d5a22e805adffee0b",
+      "paths": [
+        "docs/assets/setup-01-steps.png"
+      ]
+    },
+    {
+      "sha256": "5453fa21ab3f6fd5f004bb9ead9e89c01596af6c56086a1137e5f18ed4177382",
+      "paths": [
+        "docs/assets/use-01-login.png"
+      ]
+    },
+    {
+      "sha256": "56b114441afd3b99c994bf8c3f0be2dd83cc02c0bf600080f74596836d87ae6c",
+      "paths": [
+        "dashboard/public/logo_vertical_dark.svg"
+      ]
+    },
+    {
+      "sha256": "572ec3304dfbbe222af4c72c6446040c81f9dd7406bee46349762c5a724febb0",
+      "paths": [
+        "dashboard/public/logo_mark.svg"
+      ]
+    },
+    {
+      "sha256": "6b256e1d33369fe9a6dc17b9c12cd18fd528dbde9f81c5b48626a043c5a7f9b4",
+      "paths": [
+        "docs/assets/setup-03-model.png"
+      ]
+    },
+    {
+      "sha256": "6b30fd6f2d47e5bf4f8c83c15258ae99239edd050ebe1d31e983e1816c768dcb",
+      "paths": [
+        "dashboard/public/favico.svg"
+      ]
+    },
+    {
+      "sha256": "6f854fea5d52e022f4e1909dc3bd4d3d7e2a1071f4b99605df13f015e83a480d",
+      "paths": [
+        "docs/assets/setup-02-admin.png"
+      ]
+    },
+    {
+      "sha256": "7355b8167cef1b55a1c9485432ecd0eb8f4e104de906c5df2d4cda7deb628798",
+      "paths": [
+        "docs/assets/business-operations-runbook.png"
+      ]
+    },
+    {
+      "sha256": "7558157b67b1497f22c97f1ef345c2f5306e92ba5f2dc6d22c84763b214080a2",
+      "paths": [
+        "desktop/src/resources/dmg-background@2x.png"
+      ]
+    },
+    {
+      "sha256": "7fd1de8f6ccaee8fcea2d2f8d52cb29d9044f7b08867d4af6842d96d313bf85a",
+      "paths": [
+        "docs/assets/lingdawork-banner.png"
+      ]
+    },
+    {
+      "sha256": "82899c6c8c279b8f18eb6ca5510580b5233c7b8a7244c60d990b73f0d39adc91",
+      "paths": [
+        "docs/assets/use-08-browser-ai.png"
+      ]
+    },
+    {
+      "sha256": "8ea0c735e7458a69e4809bd0e362054de97452ee2aeae6bc07c9d85b2f4e2367",
+      "paths": [
+        "dashboard/public/pwa-192.png",
+        "src/lingdawork/infra/control/desktop/scripts/linux/v1.0/start-menu.png"
+      ]
+    },
+    {
+      "sha256": "8ee0a922d7456b4abcc2e57bf245b1404532a5eb367ae165902c90ddd9f1b60c",
+      "paths": [
+        "docs/assets/use-06-settings.png"
+      ]
+    },
+    {
+      "sha256": "91f90a99f63cc1fe911519bd4bf8e97d3e8a1b1a1c2830433879b820828f401b",
+      "paths": [
+        "dashboard/public/apple-touch-icon.png"
+      ]
+    },
+    {
+      "sha256": "9e6ca5e953ee6919bfc7d7517ade91c3549ce6f6b028443a39c7bbb9e90da3bb",
+      "paths": [
+        "docs/assets/model-02-manage.png"
+      ]
+    },
+    {
+      "sha256": "a6713d4ebbf09c99fec2e32e4316cb9f5d4e7c7463fa4cd3574006d35b766164",
+      "paths": [
+        "desktop/src/resources/dmg-background.png"
+      ]
+    },
+    {
+      "sha256": "a8267a02cd6259693bb766d20cebbbb691471a244b1479ac940d302edd03ad4d",
+      "paths": [
+        "src/lingdawork/infra/control/desktop/scripts/linux/v1.0/wallpaper.png"
+      ]
+    },
+    {
+      "sha256": "bc8e035e91b48cd2660b062245b8f12b404396ca65912492e981f4bc60d10cae",
+      "paths": [
+        "docs/assets/model-01-custom.png"
+      ]
+    },
+    {
+      "sha256": "c439d338387132b9851578bc52277843d567b914a51b5847b346cae7d9c58fc4",
+      "paths": [
+        "dashboard/public/logo_horizontal_dark.png"
+      ]
+    },
+    {
+      "sha256": "c6290c573781d3cbbcbcbd213ded24469f1091af4bb7fcf8a56e6f5bbf9ae485",
+      "paths": [
+        "dashboard/public/logo_vertical_white.svg"
+      ]
+    },
+    {
+      "sha256": "c6bec68c23ce2efe0ea4625a702a0f26c13e26517ca4462fe103be6c02a55c00",
+      "paths": [
+        "dashboard/public/pwa-512.png"
+      ]
+    },
+    {
+      "sha256": "ccf40c62bacb77120f364ab058b477c5cd01ab366d34ea6b9d851a3b6366c0a7",
+      "paths": [
+        "docs/assets/use-04-channels.png"
+      ]
+    },
+    {
+      "sha256": "d7bf976661dea802892bb9e3ba99992f5e4533533bf2174aa70171eb34f9ab4f",
+      "paths": [
+        "docs/assets/readme-chat-zh.png",
+        "docs/assets/use-02-chat.png"
+      ]
+    },
+    {
+      "sha256": "efce0f8c9e44b4680b133276fbabf9d84e3f5a0630df043beb677ed023502f7a",
+      "paths": [
+        "docs/assets/deploy-on-cvm.png"
+      ]
+    },
+    {
+      "sha256": "f400c9698b34f9481eeabfe01eb6fc8a810563be8b242014a5b5a2b5bc9c72f2",
+      "paths": [
+        "docs/assets/readme-banner.png"
+      ]
+    },
+    {
+      "sha256": "f4bfbdad9804a40b2509caadf4d1b89d9fa76a6fa0b496acd6388a44eee6e733",
+      "paths": [
+        "docs/assets/use-03-agent.png"
+      ]
+    },
+    {
+      "sha256": "f550da07506bbfe8640873aa2c956ebbe079b2ab61ca4d24895583442505c833",
+      "paths": [
+        "docs/assets/use-07-remote-desktop.png"
+      ]
+    },
+    {
+      "sha256": "fc2caf2aa30c9a50db3ede73e12f12122f64ffeded31e3f52ce5d87d7b103d91",
+      "paths": [
+        "docs/assets/readme-chat.png"
+      ]
+    }
+  ]
+}

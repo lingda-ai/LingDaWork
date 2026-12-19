@@ -1,0 +1,34 @@
+#!/bin/bash
+#
+# LingDaWork 本地版 — 安装前回调
+# 预校验安装向导：用户名、密码/确认、可选邮箱。无效输入在此拦截。
+#
+set -euo pipefail
+
+_LINGDAWORK_COMMON="$(dirname "$0")/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] || _LINGDAWORK_COMMON="/var/apps/lingdawork-native/cmd/common.sh"
+[ -f "$_LINGDAWORK_COMMON" ] && source "$_LINGDAWORK_COMMON"
+
+fail_init() {
+    echo "[lingdawork-native] $1" > "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>&1 || true
+    echo "[lingdawork-native] $1" >&2 || true
+    exit 1
+}
+
+if type lingdawork_assert_native_arch >/dev/null 2>&1; then
+    if ! REASON="$(lingdawork_assert_native_arch)"; then
+        fail_init "$REASON"
+    fi
+fi
+
+ADMIN_USER="$(lingdawork_sanitize_value "${wizard_admin_username:-}")"
+ADMIN_DISPLAY="$(lingdawork_sanitize_value "${wizard_admin_display_name:-}")"
+ADMIN_EMAIL="$(lingdawork_sanitize_value "${wizard_admin_email:-}")"
+WIZARD_PASSWORD="$(lingdawork_sanitize_value "${wizard_admin_password:-}")"
+WIZARD_CONFIRM="$(lingdawork_sanitize_value "${wizard_admin_password_confirm:-}")"
+
+if ! REASON="$(lingdawork_validate_install_fields "$ADMIN_USER" "$WIZARD_PASSWORD" "$WIZARD_CONFIRM" "$ADMIN_EMAIL" "$ADMIN_DISPLAY" 2>&1)"; then
+    fail_init "$REASON"
+fi
+
+exit 0

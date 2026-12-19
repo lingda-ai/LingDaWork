@@ -1,0 +1,10 @@
+{
+  "id": "theme-starter",
+  "name": "LingDaWork Theme Starter",
+  "version": "1.0.0",
+  "entry": "dist",
+  "author": "LingDaWork",
+  "description": "Minimal runnable starter theme demonstrating LingDaWork API health check and auth status.",
+  "min_lingdawork_version": "0.1.0",
+  "preview": "preview.svg"
+}

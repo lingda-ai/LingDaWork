@@ -1,0 +1,69 @@
+# =============================================================================
+# LingDaWork — Docker Compose
+#
+# From the repository root:
+#   docker compose -f deploy/docker/docker-compose.yml up -d
+#   LINGDAWORK_PORT=9090 docker compose -f deploy/docker/docker-compose.yml up -d
+#   LINGDAWORK_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.yml up -d
+#
+# Optional deploy/docker/.env (Compose interpolation only), for example:
+#   LINGDAWORK_PORT=9090
+#   LINGDAWORK_DEFAULT_PASSWORD=<your-strong-password>
+#   LINGDAWORK_ADMIN_USERNAME=admin
+#   LINGDAWORK_DATABASE_DRIVER=postgresql
+#   LINGDAWORK_DATABASE_URL=postgresql://lingdawork:lingdawork@host.docker.internal:5432/lingdawork
+#
+# A key in deploy/docker/.env reaches the container only when listed under
+# environment below. The same keys can also live in ~/.lingdawork/env on the
+# mounted data directory.
+# The password must be at least 8 characters and contain both letters and
+# digits. If it is unset or rejected, no admin is created and the setup
+# wizard starts (unlock password in /data/.lingdawork/lingdawork-login.txt).
+# =============================================================================
+
+services:
+  lingdawork:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: lingdawork:latest
+    container_name: lingdawork
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    # Xvnc needs more than Docker's default 64MB /dev/shm after the user enables the desktop.
+    shm_size: "1gb"
+    ports:
+      - "${LINGDAWORK_PORT:-8088}:${LINGDAWORK_PORT:-8088}"
+    volumes:
+      # 默认仍是宿主机 ~/.lingdawork，已有数据不用改配置。Compose 不展开字面 ~（HOME
+      # 未设置时会挂到 compose 文件旁的 ~ 目录，升级后是空目录）。用 ${HOME} 得到
+      # 同一路径；HOME 未设置时回退 /root（sudo 的默认家目录）。
+      - ${LINGDAWORK_DATA:-${HOME:-/root}/.lingdawork}:/data/.lingdawork
+    environment:
+      - HOME=/data
+      - LINGDAWORK_BIND_HOST=0.0.0.0
+      - LINGDAWORK_PORT=${LINGDAWORK_PORT:-8088}
+      - LINGDAWORK_LOG_LEVEL=${LINGDAWORK_LOG_LEVEL:-info}
+      - LINGDAWORK_DEFAULT_PASSWORD=${LINGDAWORK_DEFAULT_PASSWORD:-}
+      - LINGDAWORK_ADMIN_USERNAME=${LINGDAWORK_ADMIN_USERNAME:-admin}
+      - LINGDAWORK_ADMIN_DISPLAY_NAME=${LINGDAWORK_ADMIN_DISPLAY_NAME:-Admin}
+      - LINGDAWORK_DATABASE_URL=${LINGDAWORK_DATABASE_URL:-}
+      - LINGDAWORK_DATABASE_DRIVER=${LINGDAWORK_DATABASE_DRIVER:-}
+      - LINGDAWORK_DATABASE_SQLITE_PATH=${LINGDAWORK_DATABASE_SQLITE_PATH:-}
+      - LINGDAWORK_DATABASE_HOST=${LINGDAWORK_DATABASE_HOST:-}
+      - LINGDAWORK_DATABASE_PORT=${LINGDAWORK_DATABASE_PORT:-}
+      - LINGDAWORK_DATABASE_NAME=${LINGDAWORK_DATABASE_NAME:-}
+      - LINGDAWORK_DATABASE_USER=${LINGDAWORK_DATABASE_USER:-}
+      - LINGDAWORK_DATABASE_PASSWORD=${LINGDAWORK_DATABASE_PASSWORD:-}
+      - LINGDAWORK_SSRF_ALLOWLIST=${LINGDAWORK_SSRF_ALLOWLIST:-}
+      - LINGDAWORK_SSRF_ALLOW_HTTP=${LINGDAWORK_SSRF_ALLOW_HTTP:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - LANGFUSE_TRACING_ENABLED=${LANGFUSE_TRACING_ENABLED:-true}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
+      - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
+

@@ -1,0 +1,30 @@
+LingDaWork
+Copyright (c) 2026 LingDa (lingdaai) — https://lingdawork.com
+
+This product is a derivative work of Octop
+(https://github.com/TencentCloud/Octop), Copyright (c) 2026 Octop,
+licensed under the MIT License. The original license text is retained
+verbatim in LICENSE; the modification copyright above is additive.
+
+LingDaWork continues to depend on the following upstream runtime
+libraries, which are used unmodified as published packages:
+
+  * octop-harness  — agent runtime (MIT)
+  * octop-memory   — memory capture / recall (MIT)
+  * octop-gateway  — IM channel bridge (MIT)
+  * octop-browser  — CDP browser automation (MIT)
+
+The names "Octop", "Octop Harness", "Octop Memory", "Octop Gateway" and
+"Octop Browser" remain the property of their respective authors and are
+used here only to identify those upstream components.
+
+Brand assets inherited from the upstream repository — including the
+octopus mascot artwork (dashboard/public/*mascot*, docs/assets/*banner*),
+the Octop logo SVGs, screenshots and the OctopBot channel icon — are NOT
+covered by the modification copyright above and must be replaced with
+original LingDaWork artwork before any public release.
+
+Third-party service endpoints referenced by the code (for example the
+OctopBot channel at octop.cloud.tencent.com, the upstream plugin/expert
+market hosts, and the Tencent Docs / Meeting / CVM connectors) are
+operated by their respective owners and are not part of this project.
