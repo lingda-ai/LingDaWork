@@ -35,7 +35,7 @@
 
 借助飞书、钉钉、QQ、微信、企业微信或 HTTP/SSE/WebSocket API 与任意 Agent 对话；通过**专家库**一键创建专业角色，通过 **Connector**（OAuth + MCP）接入外部服务，通过 **ACP** 与 IDE / 终端 AI 工具双向协作。
 
-> **衍生说明**：LingDaWork 由 [灵搭（LingDa）](https://lingdawork.com) 基于腾讯云开源项目 [Octop](https://github.com/TencentCloud/Octop)（MIT License）二次开发，保留原始版权声明（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）。Agent 运行时继续复用上游库 octop-harness / octop-memory / octop-gateway / octop-browser。
+> **衍生说明**：LingDaWork 由 [灵搭（LingDa）](https://gitee.com/linzhengtong/LingDaWork-Community) 基于腾讯云开源项目 [Octop](https://github.com/TencentCloud/Octop)（MIT License）二次开发，保留原始版权声明（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）。Agent 运行时继续复用上游库 octop-harness / octop-memory / octop-gateway / octop-browser。
 
 ## ✨ 亮点
 
@@ -161,8 +161,8 @@ LingDaWork 支持两个方向的 ACP 集成：
 **已完成**
 - [x] **资源共享池** — 构建技能 / 子智能体共享池，用户在创建专家时可直接取用，无需从零搭建。
 - [x] **专家共享** — 支持用户将自有专家共享给其他用户使用，沉淀优秀配置、避免重复造轮子。
-- [x] **PC 端客户端** — Windows / macOS / Linux 原生桌面应用已发布，可与 Web 控制台、IM 通道并行使用。
-- [x] **插件市场** — 已上线官网 [lingdawork.com](https://lingdawork.com)，可在 LingDaWork 内发现、安装与更新第三方插件。
+- [~] **PC 端客户端** — Windows / macOS / Linux 桌面壳源码已提供；0.1.0 暂未随 Release 提供安装包。
+- [~] **插件市场** — 插件安装与更新机制已具备；公共插件市场仍在规划中。
 
 **进行中**
 - [ ] **AgentTeams** *（Beta）* — 支持协调者自主调度、编排多位专家，协同完成复杂多步骤任务。
@@ -182,76 +182,41 @@ LingDaWork 支持两个方向的 ACP 集成：
 
 ### 环境要求
 
-- **macOS / Linux / Windows**
-- 无需预先安装 Python — 安装脚本通过 [uv](https://docs.astral.sh/uv/) 在 `~/.lingdawork/` 下创建隔离的 Python 3.12 虚拟环境
+- Linux / macOS / Windows
+- Python 3.12+；推荐使用 [uv](https://docs.astral.sh/uv/) 管理虚拟环境
 - 现代多核 CPU，并预留数 GB 内存供进程与模型/Embedding 缓存使用；磁盘需容纳数据库、Agent 工作区与文档语料
 
 ### 1. 安装
 
-**macOS / Linux** — 一键安装（推荐）：
+**方式 A：从 Gitee Release 安装（推荐）**
+
+1. 打开 [v0.1.0 Release](https://gitee.com/linzhengtong/LingDaWork-Community/releases/tag/v0.1.0)，下载 `lingdawork-0.1.0-py3-none-any.whl` 与 `SHA256SUMS.txt`。
+2. 核对 SHA256（可选但建议）：
 
 ```bash
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash
+sha256sum lingdawork-0.1.0-py3-none-any.whl
+# 与 SHA256SUMS.txt 中对应值比对
 ```
 
-**Windows（PowerShell）**：
-
-```powershell
-irm https://download.lingdawork.com/lingdawork/scripts/install.ps1 | iex
-```
-
-**Windows（cmd）** — 下载后运行，或从已克隆的仓库执行：
-
-```bat
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.bat -o install.bat
-install.bat
-```
-
-安装完成后，请打开**新终端**，或重新加载 shell 配置：
+3. 创建虚拟环境并安装：
 
 ```bash
-source ~/.zshrc   # Zsh
-# 或
-source ~/.bashrc  # Bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install lingdawork-0.1.0-py3-none-any.whl
+lingdawork --version
 ```
 
-安装脚本会将 `lingdawork` 加入 PATH（`~/.lingdawork/bin`）。可选附加组件：
+**方式 B：从源码运行**
 
 ```bash
-# 下载 Playwright Chromium 用于浏览器自动化（若系统已有 Chrome / Chromium 则会跳过）
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash -s -- --extras browser
+git clone https://gitee.com/linzhengtong/LingDaWork-Community.git
+cd LingDaWork-Community
+uv sync
+uv run lingdawork --version
 ```
 
-完整安装选项见 [scripts/README.md](scripts/README.md)（`--version`、`--from-source`、`--mirror` 及 Windows 参数）。
-
-**桌面客户端**（图形界面，无需终端）— 从 [Gitee Releases](https://gitee.com/linzhengtong/LingDaWork-Community/releases/latest) 下载对应平台的安装包：
-
-| 平台 | 制品 |
-|------|------|
-| Windows | `LingDaWork-desktop-windows-amd64-<version>.exe`（64 位）/ `LingDaWork-desktop-windows-arm64-<version>.exe`（ARM64）— NSIS 安装程序 |
-| macOS | `LingDaWork-desktop-darwin-arm64-<version>.dmg`（Apple 芯片）/ `LingDaWork-desktop-darwin-amd64-<version>.dmg`（Intel） |
-| Linux | `LingDaWork-desktop-linux-amd64-<version>.tar.gz` / `LingDaWork-desktop-linux-arm64-<version>.tar.gz` |
-| 飞牛 NAS（FnOS） | `LingDaWork-fnos-docker-lite-<version>.fpk`（精简镜像）/ `LingDaWork-fnos-docker-<version>.fpk`（完整版：桌面、OCR、本地向量）/ `LingDaWork-fnos-native-amd64-<version>.fpk`（x86_64，无需 Docker）/ `LingDaWork-fnos-native-arm64-<version>.fpk`（ARM64，无 Docker 时再用）— 通过应用中心安装 |
-
-桌面安装包只带 `browser`。桌面控制、OCR 和本地向量留在 Docker 镜像标签 `:<version>-full`。
-
-桌面客户端说明见 [desktop/README.md](desktop/README.md)，飞牛打包指南见 [fnos/README.md](fnos/README.md)。
-
-**备选 — PyPI**（若你已自行管理 Python 环境）：
-
-```bash
-pip install lingdawork
-# 可选本地 ONNX Embedding 模型缓存（设置 → 模型 → 本地）：pip install "lingdawork[local-embedding]"
-# 仅下载目录模型到 ~/.lingdawork/embedding_models；不用于对话，也不接入 Memory。
-# 浏览器自动化依赖已内置 Playwright；Chromium 可通过安装脚本 --extras browser、
-# 控制台，或执行：python -m playwright install chromium
-```
-
-从源码用 uv 开发时：
-
-```bash
-uv sync --extra local-embedding
-```
+**桌面客户端**：桌面壳源码位于 `desktop/`。0.1.0 暂未随 Release 提供官方 Windows/macOS/Linux 安装包，需要从源码构建；后续版本会补齐签名安装包。
 
 ### 2. 初始化
 

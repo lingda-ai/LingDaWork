@@ -111,10 +111,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://lingdawork.com"
+Homepage = "https://gitee.com/linzhengtong/LingDaWork-Community"
 Repository = "https://gitee.com/linzhengtong/LingDaWork-Community"
 Upstream = "https://github.com/TencentCloud/Octop"
-Documentation = "https://lingdawork.com/docs"
+Documentation = "https://gitee.com/linzhengtong/LingDaWork-Community#readme"
 
 [project.scripts]
 lingdawork = "lingdawork.cli.main:cli"

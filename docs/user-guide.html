@@ -139,7 +139,7 @@ img {
 <li class="lvl2"><a href="#h1">一、简介</a></li>
 <li class="lvl2"><a href="#h2">二、安装 LingDaWork</a></li>
 <li class="lvl3"><a href="#h2-1">2.1 环境要求</a></li>
-<li class="lvl3"><a href="#h2-2">2.2 一键脚本安装（推荐）</a></li>
+<li class="lvl3"><a href="#h2-2">2.2 安装（Release 制品 / 源码）</a></li>
 <li class="lvl3"><a href="#h2-3">2.3 验证安装</a></li>
 <li class="lvl3"><a href="#h2-4">2.4 Docker 安装（生产推荐）</a></li>
 <li class="lvl2"><a href="#h3">三、首次启动与设置向导</a></li>
@@ -193,28 +193,33 @@ img {
 <h3 id="h2-1">2.1 环境要求</h3>
 <ul>
 <li>操作系统：<strong>macOS / Linux / Windows</strong>。</li>
-<li><strong>无需</strong> 预先安装 Python —— 安装脚本会通过 <a href="https://docs.astral.sh/uv/">uv</a> 在 <code>~/.lingdawork/</code> 下自动创建隔离的 Python 3.12 虚拟环境。</li>
-<li>需要可访问外网，用于下载安装脚本与依赖。</li>
+<li><strong>Python 3.12+</strong>；推荐用 <a href="https://docs.astral.sh/uv/">uv</a> 管理虚拟环境。</li>
+<li>需要可访问外网，用于下载 Release 制品与依赖。</li>
 </ul>
-<h3 id="h2-2">2.2 一键脚本安装（推荐）</h3>
-<p><strong>macOS / Linux</strong></p>
-<pre><code class="language-bash">curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash
+<h3 id="h2-2">2.2 安装（Release 制品 / 源码）</h3>
+<p><strong>方式 A：从 Gitee Release 安装（推荐）</strong></p>
+<ol>
+<li>打开 <a href="https://gitee.com/linzhengtong/LingDaWork-Community/releases/tag/v0.1.0">v0.1.0 Release</a>，下载 <code>lingdawork-0.1.0-py3-none-any.whl</code> 与 <code>SHA256SUMS.txt</code>。</li>
+<li>核对 SHA256（可选但建议）：</li>
+</ol>
+<pre><code class="language-bash">sha256sum lingdawork-0.1.0-py3-none-any.whl
+# 与 SHA256SUMS.txt 中对应值比对
 </code></pre>
-<p><strong>Windows（PowerShell）</strong></p>
-<pre><code class="language-powershell">irm https://download.lingdawork.com/lingdawork/scripts/install.ps1 | iex
+<ol start="3">
+<li>创建虚拟环境并安装：</li>
+</ol>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install lingdawork-0.1.0-py3-none-any.whl
 </code></pre>
-<p><strong>Windows（cmd）</strong> —— 先下载再运行：</p>
-<pre><code class="language-bat">curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.bat -o install.bat
-install.bat
+<p><strong>方式 B：从源码运行</strong></p>
+<pre><code class="language-bash">git clone https://gitee.com/linzhengtong/LingDaWork-Community.git
+cd LingDaWork-Community
+uv sync
+uv run lingdawork --version
 </code></pre>
-<p>安装完成后，<strong>打开一个新终端</strong> 或重新加载 shell 配置，使 PATH 生效：</p>
-<pre><code class="language-bash">source ~/.zshrc   # Zsh
-# 或
-source ~/.bashrc  # Bash
-</code></pre>
-<p>安装脚本会把 <code>lingdawork</code> 命令放入 <code>~/.lingdawork/bin</code> 并加入 PATH，并在 <code>~/.lingdawork/venv</code> 创建隔离环境；<strong>不会改动系统 Python</strong>。</p>
 <blockquote>
-<p><strong>可选附加组件</strong>：安装脚本支持通过 <code>--extras</code> 追加能力，例如浏览器自动化 <code>--extras browser</code>；也可用 <code>--version</code> 指定版本、<code>--mirror &lt;url&gt;</code> 使用国内 PyPI 镜像。更多选项见 <a href="scripts/README.md">scripts/README.md</a>。</p>
+<p>0.1.0 暂未随 Release 提供桌面安装包；桌面壳源码在 <code>desktop/</code>，需要自行构建。</p>
 </blockquote>
 <h3 id="h2-3">2.3 验证安装</h3>
 <pre><code class="language-bash">lingdawork --version

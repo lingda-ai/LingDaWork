@@ -35,7 +35,7 @@
 
 Chat through the Web Dashboard, Feishu, DingTalk, QQ, WeChat, Telegram, Discord, WeCom, or programmatic HTTP/SSE/WebSocket. Extend capabilities with the **expert library**, **Connectors** (OAuth + MCP), and **ACP** integration for IDE workflows.
 
-> **Derivative notice**: LingDaWork is developed by [LingDa](https://lingdawork.com) on top of Tencent Cloud's open-source [Octop](https://github.com/TencentCloud/Octop) (MIT License). The original copyright notice is retained in [LICENSE](LICENSE) and [NOTICE](NOTICE). The agent runtime keeps using the upstream octop-harness / octop-memory / octop-gateway / octop-browser libraries.
+> **Derivative notice**: LingDaWork is developed by [LingDa](https://gitee.com/linzhengtong/LingDaWork-Community) on top of Tencent Cloud's open-source [Octop](https://github.com/TencentCloud/Octop) (MIT License). The original copyright notice is retained in [LICENSE](LICENSE) and [NOTICE](NOTICE). The agent runtime keeps using the upstream octop-harness / octop-memory / octop-gateway / octop-browser libraries.
 
 > **Editions**: this repository is the MIT community edition. The commercial enterprise edition (multi-tenant, SAML/SCIM, resource ACL, audit export, DLP, HA) is a separate private package built on the same core. See [docs/editions.md](docs/editions.md) for the boundary.
 
@@ -161,8 +161,8 @@ Here are our mid-to-long term plans:
 **Shipped**
 - [x] **Shared resource pool** — a central pool of skills and sub-agents that any user can drop into a new expert without rebuilding from scratch.
 - [x] **Expert sharing** — publish your experts to other users in the same deployment, so good configurations are reused instead of recreated.
-- [x] **PC client** — native desktop apps for Windows / macOS / Linux alongside the web dashboard and IM channels.
-- [x] **Plugin marketplace** — live on [lingdawork.com](https://lingdawork.com); discover, install, and update third-party plugins from within LingDaWork.
+- [~] **PC client** — desktop shell source is available for Windows / macOS / Linux; the 0.1.0 Release does not yet ship installers.
+- [~] **Plugin marketplace** — plugin install and update plumbing is in place; the public marketplace is still being planned.
 
 **In progress**
 - [ ] **AgentTeams** *(Beta)* — let one coordinator autonomously schedule and orchestrate multiple experts to tackle multi-step tasks.
@@ -182,76 +182,41 @@ This roadmap may shift as the community grows; treat it as indicative only.
 
 ### Prerequisites
 
-- **macOS / Linux / Windows**
-- No pre-installed Python required — the installer uses [uv](https://docs.astral.sh/uv/) to provision Python 3.12 in an isolated venv under `~/.lingdawork/`
+- Linux / macOS / Windows
+- Python 3.12+; [uv](https://docs.astral.sh/uv/) is recommended for managing the virtual environment
 - A modern multi-core CPU with a few GB of RAM for the process plus model/embedding caches; enough disk for the database, agent workspaces, and document corpora
 
 ### 1. Install
 
-**macOS / Linux** — one-line installer (recommended):
+**Option A — install from the Gitee Release (recommended)**
+
+1. Open the [v0.1.0 Release](https://gitee.com/linzhengtong/LingDaWork-Community/releases/tag/v0.1.0) and download `lingdawork-0.1.0-py3-none-any.whl` plus `SHA256SUMS.txt`.
+2. Verify the SHA256 (optional but recommended):
 
 ```bash
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash
+sha256sum lingdawork-0.1.0-py3-none-any.whl
+# compare with the matching value in SHA256SUMS.txt
 ```
 
-**Windows (PowerShell)**:
-
-```powershell
-irm https://download.lingdawork.com/lingdawork/scripts/install.ps1 | iex
-```
-
-**Windows (cmd)** — download and run, or from a cloned repo:
-
-```bat
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.bat -o install.bat
-install.bat
-```
-
-After installation, open a **new terminal** or reload your shell:
+3. Create a virtual environment and install:
 
 ```bash
-source ~/.zshrc   # Zsh
-# or
-source ~/.bashrc  # Bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install lingdawork-0.1.0-py3-none-any.whl
+lingdawork --version
 ```
 
-The installer places `lingdawork` on your PATH via `~/.lingdawork/bin`. Optional extras:
+**Option B — run from source**
 
 ```bash
-# Download Playwright Chromium for browser automation (skipped if a system Chrome/Chromium is already present)
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash -s -- --extras browser
+git clone https://gitee.com/linzhengtong/LingDaWork-Community.git
+cd LingDaWork-Community
+uv sync
+uv run lingdawork --version
 ```
 
-See [scripts/README.md](scripts/README.md) for all install options (`--version`, `--from-source`, `--mirror`, Windows flags).
-
-**Desktop app** (GUI, no terminal) — grab the artifact for your platform from [Gitee Releases](https://gitee.com/linzhengtong/LingDaWork-Community/releases/latest):
-
-| Platform | Artifact |
-|----------|----------|
-| Windows | `LingDaWork-desktop-windows-amd64-<version>.exe` (64-bit) / `LingDaWork-desktop-windows-arm64-<version>.exe` (ARM64) — NSIS installer |
-| macOS | `LingDaWork-desktop-darwin-arm64-<version>.dmg` (Apple Silicon) / `LingDaWork-desktop-darwin-amd64-<version>.dmg` (Intel) |
-| Linux | `LingDaWork-desktop-linux-amd64-<version>.tar.gz` / `LingDaWork-desktop-linux-arm64-<version>.tar.gz` |
-| FnOS NAS | `LingDaWork-fnos-docker-lite-<version>.fpk` (smaller image) / `LingDaWork-fnos-docker-<version>.fpk` (full: desktop, OCR, local models) / `LingDaWork-fnos-native-amd64-<version>.fpk` (x86_64, no Docker) / `LingDaWork-fnos-native-arm64-<version>.fpk` (ARM64 fallback if no Docker) — install via App Center |
-
-Desktop installers bundle the `browser` extra only. Desktop control, OCR, and local embedding stay on the Docker image tag `:<version>-full`.
-
-See [desktop/README.md](desktop/README.md) for the desktop shell and [fnos/README.md](fnos/README.md) for the FnOS packaging guide.
-
-**Alternative — PyPI** (if you already manage Python yourself):
-
-```bash
-pip install lingdawork
-# optional local ONNX embedding model cache (Models → Local): pip install "lingdawork[local-embedding]"
-# Downloads catalog weights under ~/.lingdawork/embedding_models; not chat, not Memory.
-# Browser automation uses the bundled Playwright package; install Chromium via the installer --extras browser,
-# the dashboard, or: python -m playwright install chromium
-```
-
-From a source checkout with uv:
-
-```bash
-uv sync --extra local-embedding
-```
+**Desktop app**: the desktop shell source lives in `desktop/`. The 0.1.0 Release does not yet ship official Windows/macOS/Linux installers; build it from source for now. Signed installers will follow in a later release.
 
 ### 2. Initialize
 

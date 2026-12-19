@@ -5,7 +5,7 @@ LingDaWork ships two editions from one core codebase.
 | | Community | Enterprise |
 |---|---|---|
 | License | MIT | Commercial |
-| Repository | `LingDaWork` (public) | `LingDaWork-Enterprise` (private) |
+| Repository | `LingDaWork-Community` (public) | `LingDaWork-Enterprise` (private) |
 | Tenancy | Single tenant (`default`) | Multi-tenant, departments, tenant admins |
 | Identity | OIDC, LDAP, TOTP, Passkey | + SAML, SCIM, group mapping, session governance |
 | Permissions | Role + ownership checks | + resource ACL, department scope |
@@ -21,8 +21,8 @@ depends on `lingdawork` and registers a `lingdawork.extensions` entry point. The
 community image does not contain the enterprise package.
 
 ```bash
-# Community
-pip install lingdawork
+# Community — install the wheel from the Gitee Release
+pip install lingdawork-0.1.0-py3-none-any.whl
 
 # Enterprise (private index)
 pip install lingdawork-enterprise

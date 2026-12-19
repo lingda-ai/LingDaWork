@@ -10,7 +10,7 @@
 - [一、简介](#一简介)
 - [二、安装 LingDaWork](#二安装-lingdawork)
   - [2.1 环境要求](#21-环境要求)
-  - [2.2 一键脚本安装（推荐）](#22-一键脚本安装推荐)
+  - [2.2 安装（Release 制品 / 源码）](#22-安装release-制品--源码)
   - [2.3 验证安装](#23-验证安装)
   - [2.4 Docker 安装（生产推荐）](#24-docker-安装生产推荐)
 - [三、首次启动与设置向导](#三首次启动与设置向导)
@@ -63,41 +63,39 @@
 ### 2.1 环境要求
 
 - 操作系统：**macOS / Linux / Windows**。
-- **无需** 预先安装 Python —— 安装脚本会通过 [uv](https://docs.astral.sh/uv/) 在 `~/.lingdawork/` 下自动创建隔离的 Python 3.12 虚拟环境。
-- 需要可访问外网，用于下载安装脚本与依赖。
+- **Python 3.12+**；推荐用 [uv](https://docs.astral.sh/uv/) 管理虚拟环境。
+- 需要可访问外网，用于下载 Release 制品与依赖。
 
-### 2.2 一键脚本安装（推荐）
+### 2.2 安装（Release 制品 / 源码）
 
-**macOS / Linux**
+**方式 A：从 Gitee Release 安装（推荐）**
 
-```bash
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh | bash
-```
-
-**Windows（PowerShell）**
-
-```powershell
-irm https://download.lingdawork.com/lingdawork/scripts/install.ps1 | iex
-```
-
-**Windows（cmd）** —— 先下载再运行：
-
-```bat
-curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.bat -o install.bat
-install.bat
-```
-
-安装完成后，**打开一个新终端** 或重新加载 shell 配置，使 PATH 生效：
+1. 打开 [v0.1.0 Release](https://gitee.com/linzhengtong/LingDaWork-Community/releases/tag/v0.1.0)，下载 `lingdawork-0.1.0-py3-none-any.whl` 与 `SHA256SUMS.txt`。
+2. 核对 SHA256（可选但建议）：
 
 ```bash
-source ~/.zshrc   # Zsh
-# 或
-source ~/.bashrc  # Bash
+sha256sum lingdawork-0.1.0-py3-none-any.whl
+# 与 SHA256SUMS.txt 中对应值比对
 ```
 
-安装脚本会把 `lingdawork` 命令放入 `~/.lingdawork/bin` 并加入 PATH，并在 `~/.lingdawork/venv` 创建隔离环境；**不会改动系统 Python**。
+3. 创建虚拟环境并安装：
 
-> **可选附加组件**：安装脚本支持通过 `--extras` 追加能力，例如浏览器自动化 `--extras browser`；也可用 `--version` 指定版本、`--mirror <url>` 使用国内 PyPI 镜像。更多选项见 [scripts/README.md](../scripts/README.md)。
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install lingdawork-0.1.0-py3-none-any.whl
+```
+
+**方式 B：从源码运行**
+
+```bash
+git clone https://gitee.com/linzhengtong/LingDaWork-Community.git
+cd LingDaWork-Community
+uv sync
+uv run lingdawork --version
+```
+
+> 0.1.0 暂未随 Release 提供桌面安装包；桌面壳源码在 `desktop/`，需要自行构建。
 
 ### 2.3 验证安装
 
