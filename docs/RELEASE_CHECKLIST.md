@@ -1,8 +1,10 @@
 # LingDaWork 公开发布清单
 
-- 状态：**品牌门禁已清零，等待干净公开仓与首发制品**（2026-12-20）
-- 适用仓库：`LingDaWork` 社区核心仓
-- 当前审计：`make release-check` 报告 **0 个在树 blocker、5 个 warning**；`--strict-history` 仍有 1 个历史 blocker，必须在干净 orphan 分支上复检
+- 状态：**已公开发布 `v0.1.0`**（2026-12-20）
+- 公开仓：`https://gitee.com/linzhengtong/LingDaWork-Community`
+- Release：`https://gitee.com/linzhengtong/LingDaWork-Community/releases/tag/v0.1.0`
+- 当前审计：`public-release` 分支 `make release-check-strict` 通过，**0 个 blocker、4 个 warning**（公开链接可达性与 PyPI 待确认）
+- 说明：现有 `linzhengtong/LingDaWork` 是私有开发仓，公开仓使用 `LingDaWork-Community` 以避免同名冲突；两者不是同一仓库，公开仓不继承私有历史。
 
 ## 0. 已完成的发布决策
 
@@ -32,16 +34,17 @@
 
 ```bash
 make release-check
-# 期望：release readiness: OK (5 warnings to verify)
+# 期望：release readiness: OK (4 warnings to verify)
 ```
 
-## 2. 仍需处理的 warning
+## 2. 当前剩余 warning
 
-| warning | 处理 |
+| warning | 状态 |
 |---|---|
-| `README.md` / `README_CN.md` / `pyproject.toml` / `CONTRIBUTING.md` 仍含 GitHub 链接 | 已切到 Gitee；保留的 GitHub 链接仅作为镜像说明时，发布前再跑一次审计 |
-| `pypi.org/project/lingdawork` 404 | 首发用 Release 制品；确认包名后再发布 PyPI |
-| 私有历史含 42 个上游资产路径 | 用 orphan 分支生成干净首个提交，再推公开仓 |
+| `README.md` / `README_CN.md` 公开 URL | 已指向 `LingDaWork-Community`；审计脚本仍按“发布前必须可访问”提示，已人工验证匿名可读 |
+| `pypi.org/project/lingdawork` 404 | 首发使用 Gitee Release 制品；PyPI 包名与发布节奏待确认 |
+| GitHub 镜像 404 | 首发只发 Gitee；GitHub 镜像在后续阶段创建并回填链接 |
+| 私有历史含上游资产 | 公开仓使用 orphan 首个提交构建；`--strict-history` 已通过，私有历史未推送 |
 
 ## 3. 发布前门禁
 
@@ -89,14 +92,17 @@ git log --oneline
 
 把 `public-release` 推送到新建的公开仓，并把该仓默认分支设为 `main`。不要推送现有 `main` 的完整历史。
 
-## 5. Gitee 首发步骤
+## 5. Gitee 首发记录（已完成）
 
-1. 新建公开仓（建议先建空仓，不勾选自动初始化）。
-2. 推送干净 `public-release` 分支到 `main`。
-3. 在 Gitee 创建 `v0.1.0` Release，上传 `dist/*.whl`、`dist/*.tar.gz`、校验和。
-4. 附 release notes：版本、升级方式、已知边界、License/CLA、企业版入口。
-5. 确认仓库 `LICENSE`、`NOTICE`、`TRADEMARK.md`、`SECURITY.md`、`CONTRIBUTING.md` 均可从首页访问。
-6. 最后再切换仓库可见性；切换前用未登录浏览器检查首页、README 图片、Release 附件。
+1. 已新建公开仓 `linzhengtong/LingDaWork-Community`，未勾选自动初始化。
+2. 已将干净 `public-release` 分支推送到公开仓 `main`；公开仓首个提交 `ac0d88ff`，当前 `main` 为 `c8ca3126`。
+3. 已创建 Release `v0.1.0`，release id `1481179`，tag `v0.1.0`。
+4. 已上传并匿名下载校验：
+   - `lingdawork-0.1.0-py3-none-any.whl` — `d42de217b780917ff64357d0ceedd29af9e89c824d874b8d7ba5dcc81b848c7f`
+   - `lingdawork-0.1.0.tar.gz` — `a6a87870f5d7061c29e8bd475e5094b3af36b3e14d6a7b8d9360b755e1a70cdc`
+   - `SHA256SUMS.txt`
+5. 已确认 `LICENSE`、`NOTICE`、`TRADEMARK.md`、`SECURITY.md`、`CONTRIBUTING.md` 可从公开仓首页访问。
+6. 已切换仓库可见性并为公开状态；未登录访问 README 返回 HTTP 200。
 
 ## 6. 回滚方案
 
