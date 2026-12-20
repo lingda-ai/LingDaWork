@@ -227,7 +227,17 @@ lingdawork run --help
 </code></pre>
 <p>若提示 <code>command not found: lingdawork</code>，请确认已重新加载 shell 或检查 <code>~/.lingdawork/bin</code> 是否在 PATH 中。</p>
 <h3 id="h2-4">2.4 Docker 安装（生产推荐）</h3>
-<pre><code class="language-bash"># 构建并后台启动
+<p><strong>直接拉取社区镜像（最快）</strong></p>
+<pre><code class="language-bash">docker run -d --name lingdawork \
+  -p 8088:8088 \
+  --shm-size=1g \
+  -v lingdawork-data:/data/.lingdawork \
+  -e HOME=/data \
+  -e LINGDAWORK_DEFAULT_PASSWORD="&lt;自定义强密码，留空则进入设置向导&gt;" \
+  ghcr.io/lingda-ai/lingdawork:0.1.0-lite
+</code></pre>
+<p><code>-lite</code> 镜像已在 CI 中做启动与健康检查，不包含远程桌面、Chromium 浏览器、本地向量与 OCR 模型；需要这些能力时用 <code>--build-arg LINGDAWORK_IMAGE_VARIANT=full</code> 本地构建 <code>full</code> 变体。</p>
+<pre><code class="language-bash"># 或从源码构建并后台启动
 docker compose -f deploy/docker/docker-compose.yml up -d
 
 # 或手动构建后运行

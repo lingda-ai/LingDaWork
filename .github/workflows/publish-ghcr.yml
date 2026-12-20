@@ -53,6 +53,7 @@ jobs:
             echo "tags<<EOF"
             echo "${IMAGE}:${VERSION}-${VARIANT}"
             echo "${IMAGE}:${VARIANT}"
+            if [ "${VARIANT}" = "lite" ]; then echo "${IMAGE}:latest"; fi
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 

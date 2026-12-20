@@ -242,8 +242,22 @@ lingdawork service start
 
 ### Docker（推荐用于生产部署）
 
+**直接拉取社区镜像（最快）**
+
 ```bash
-# 构建并启动
+docker run -d --name lingdawork \
+  -p 8088:8088 \
+  --shm-size=1g \
+  -v lingdawork-data:/data/.lingdawork \
+  -e HOME=/data \
+  -e LINGDAWORK_DEFAULT_PASSWORD="<自定义强密码，留空则进入设置向导>" \
+  ghcr.io/lingda-ai/lingdawork:0.1.0-lite
+```
+
+`-lite` 镜像已在 CI 中做启动与健康检查，体积更小；不包含远程桌面、Chromium 浏览器、本地向量与 OCR 模型。需要这些能力时，用 `--build-arg LINGDAWORK_IMAGE_VARIANT=full` 本地构建 `full` 变体。
+
+```bash
+# 或从源码构建并启动
 docker compose -f deploy/docker/docker-compose.yml up -d
 
 # 官方 GHCR 拉取失败时用国内源（不本地构建）

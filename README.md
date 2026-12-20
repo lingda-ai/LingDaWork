@@ -242,8 +242,22 @@ Open **http://127.0.0.1:8088**. With Docker, a valid `LINGDAWORK_DEFAULT_PASSWOR
 
 ### Docker (recommended for production)
 
+**Pull the community image (fastest)**
+
 ```bash
-# Build and start
+docker run -d --name lingdawork \
+  -p 8088:8088 \
+  --shm-size=1g \
+  -v lingdawork-data:/data/.lingdawork \
+  -e HOME=/data \
+  -e LINGDAWORK_DEFAULT_PASSWORD="<strong-password-or-omit-for-setup-wizard>" \
+  ghcr.io/lingda-ai/lingdawork:0.1.0-lite
+```
+
+The `-lite` image is smoke-tested in CI and keeps the footprint small. It does **not** bundle the remote desktop, Chromium browser, local embeddings or OCR models. Build the `full` variant with `--build-arg LINGDAWORK_IMAGE_VARIANT=full` when you need those.
+
+```bash
+# Or build and start from source
 docker compose -f deploy/docker/docker-compose.yml up -d
 
 # China mirror when ghcr.io is unreachable (no local build)
