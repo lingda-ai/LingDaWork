@@ -1,0 +1,83 @@
+# 发布手册
+
+本文记录 LingDaWork 的版本发布与 PyPI 发布流程。当前首发 `0.1.0` 已通过 Gitee Release 交付；PyPI 尚未发布。
+
+## 1. 版本号规则
+
+LingDaWork 使用独立的 `0.x` 序列，不再沿用上游 Octop 的 `1.0.x`。每次发版必须同步以下位置：
+
+- `pyproject.toml` 的 `[project].version`
+- `src/lingdawork/__init__.py` 的 `__version__`
+- `deploy/helm/lingdawork/Chart.yaml` 的 `version` 与 `appVersion`
+- `deploy/helm/lingdawork/values.example.yaml` 中的镜像 tag 示例
+- `uv.lock`（执行 `uv lock`）
+- `CHANGELOG.md`
+
+发版前执行：
+
+```bash
+make boundary-check
+make release-check-strict
+uv build
+```
+
+## 2. PyPI 首次配置
+
+当前 `lingdawork` 在 PyPI 查询为未注册状态，最终项目名以 PyPI 实际注册结果为准。推荐使用 Trusted Publishing，不在仓库或 CI 中保存长期 token。
+
+1. 在 PyPI 注册账号并启用 2FA。
+2. 在 PyPI 的 **Publishing** 页面添加 Trusted Publisher：
+   - Owner: `lingda-ai`
+   - Repository: `LingDaWork`
+   - Workflow: `publish-pypi.yml`
+   - Environment: `pypi`
+3. 在 GitHub 仓库创建 `pypi` Environment（Settings → Environments）。
+4. 确认 `.github/workflows/publish-pypi.yml` 已存在，并且仓库 Actions 允许 OIDC。
+
+配置完成后，推送 `v*` 标签或手动运行 `publish-pypi` workflow，即可构建并发布到 PyPI。
+
+## 3. 手工发布（备用）
+
+如果暂时没有配置 Trusted Publishing，可以在本地使用 PyPI API token：
+
+```bash
+uv build
+TWINE_USERNAME=__token__ TWINE_PASSWORD='<pypi-api-token>' \
+  uv run twine upload dist/*
+```
+
+不要把 token 写入仓库、脚本、shell 历史或 Release 说明。建议使用 `~/.pypirc` 的 `password = ...` 或系统钥匙串，并限制文件权限为 `600`。
+
+## 4. Gitee Release
+
+Gitee 为主仓，Release 手工发布：
+
+1. 在干净公开分支上打标签：`git tag -a vX.Y.Z -m "LingDaWork X.Y.Z"`。
+2. 推送标签到 `community` 远端。
+3. 在 Gitee 新建 Release，上传 `dist/*.whl`、`dist/*.tar.gz`、`SHA256SUMS.txt`。
+4. 校验和文件使用 basename，避免 `dist/` 前缀导致用户 `sha256sum -c` 失败。
+5. 用未登录浏览器检查 Release 附件下载。
+
+## 5. GitHub 镜像
+
+GitHub 仅作镜像：
+
+- 仓库：`https://github.com/lingda-ai/LingDaWork`
+- 推送 `public-release:main` 和 `v*` 标签。
+- GitHub Release 可复用 Gitee 的制品，但必须重新上传并核对 SHA256。
+- 不在 GitHub 保存企业版代码、私有历史或客户交付物。
+
+## 6. 发布后检查
+
+- `pip install` 与 `uv sync` 两条安装路径。
+- `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
+- Gitee/GitHub 首页图片、README、LICENSE、NOTICE、TRADEMARK、SECURITY 可访问。
+- PyPI 项目页、版本页、文件校验和。
+- 记录下载量、Issue、安装失败反馈，作为下一版输入。
+
+## 7. 回滚
+
+- PyPI 不允许删除已上传文件，只能 yank 版本；必要时发布修复版。
+- Gitee Release 可删除附件或整个 Release，但不要复用同一版本号。
+- GitHub Release 可删除；tag 删除后需确认镜像与文档链接。
+- 公开仓转私有前，先评估 fork、watch、Release 下载和外部引用。
