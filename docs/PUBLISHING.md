@@ -86,17 +86,20 @@ Gitee 为主仓，Release 手工发布：
 - `ghcr.io/lingda-ai/lingdawork:0.1.0-lite`
 - `ghcr.io/lingda-ai/lingdawork:lite`
 - `ghcr.io/lingda-ai/lingdawork:latest`（等同当前 lite）
+- `ghcr.io/lingda-ai/lingdawork:0.1.0-full`、`:full`（远程桌面、Chromium、本地向量与 OCR，约 1.6 GB 压缩层）
 - 国内镜像：`ghcr.nju.edu.cn/lingda-ai/lingdawork:latest`
 
 工作流包含一个 `smoke` job：拉取刚推送的镜像，执行 `lingdawork --version`，再用临时数据目录启动容器并轮询 `/api/health`。只有冒烟通过才算发布成功。
 
-`latest` 只跟随 `lite`，不会自动指向 `full`。需要远程桌面、Chromium、本地向量或 OCR 时，本地构建：
+`latest` 只跟随 `lite`，不会自动指向 `full`。需要远程桌面、Chromium、本地向量或 OCR 时，直接拉 `:0.1.0-full` 或 `:full`；本地构建仍可用：
 
 ```bash
 docker build -f deploy/docker/Dockerfile \
   --build-arg LINGDAWORK_IMAGE_VARIANT=full \
   -t lingdawork:full .
 ```
+
+`smoke` job 会按本次构建的变体拉取 `:${VARIANT}`，所以 `full` 也必须通过 `lingdawork --version` 与 `/api/health` 才算发布成功。
 
 ## 6. Helm Chart
 
@@ -109,7 +112,7 @@ helm upgrade --install lingdawork \
   -f my-values.yaml
 ```
 
-`0.1.0` 已实际发布，OCI manifest 可匿名拉取。手动补发时在 `main` 运行 `helm-publish` 并填 `tag=v0.1.0`：版本取自输入标签，chart 源码取当前 ref，不需要移动不可变的 Release tag。chart 的 `appVersion` 是 `0.1.0`，对应已发布的 lite 镜像；需要完整版时把 `image.tag` 设为本地构建并推送的 `full` 标签。
+`0.1.0` 已实际发布，OCI manifest 可匿名拉取。手动补发时在 `main` 运行 `helm-publish` 并填 `tag=v0.1.0`：版本取自输入标签，chart 源码取当前 ref，不需要移动不可变的 Release tag。chart 的 `appVersion` 是 `0.1.0`，默认对应 lite 镜像；需要完整版时把 `image.tag` 设为 `0.1.0-full`。
 
 ## 7. GitHub 镜像
 

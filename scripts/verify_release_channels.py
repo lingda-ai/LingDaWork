@@ -104,6 +104,7 @@ def main() -> int:
         check_page("Gitee 主仓", GITEE_REPO),
         check_page("GitHub 镜像", GITHUB_REPO),
         check_manifest("容器 :" + current, f"{GHCR_OWNER}/{IMAGE}", current),
+        check_manifest("容器 :" + current + "-full", f"{GHCR_OWNER}/{IMAGE}", current + "-full"),
         check_manifest("容器 :lite", f"{GHCR_OWNER}/{IMAGE}", "lite"),
         check_manifest("容器 :latest", f"{GHCR_OWNER}/{IMAGE}", "latest"),
         check_manifest("Helm OCI", CHART_REPO, current),

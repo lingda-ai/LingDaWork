@@ -254,7 +254,7 @@ docker run -d --name lingdawork \
   ghcr.io/lingda-ai/lingdawork:0.1.0-lite
 ```
 
-The `-lite` image is smoke-tested in CI and keeps the footprint small. It does **not** bundle the remote desktop, Chromium browser, local embeddings or OCR models. Build the `full` variant with `--build-arg LINGDAWORK_IMAGE_VARIANT=full` when you need those.
+The `-lite` image is smoke-tested in CI and keeps the footprint small. It does **not** bundle the remote desktop, Chromium browser, local embeddings or OCR models. Use the published `ghcr.io/lingda-ai/lingdawork:0.1.0-full` (or `:full`) when you need those, or build the `full` variant locally with `--build-arg LINGDAWORK_IMAGE_VARIANT=full`.
 
 ```bash
 # Or build and start from source

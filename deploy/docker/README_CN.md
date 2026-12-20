@@ -45,7 +45,7 @@ docker run -d \
   lingdawork:latest
 ```
 
-`0.1.0` 已发布标签：`:<version>`（如 `0.1.0`）、`:<version>-lite`、`:lite`、`:latest` 都是精简版。`full` 标签尚未发布，需要桌面、OCR 或本地向量时用 `--build-arg LINGDAWORK_IMAGE_VARIANT=full` 本地构建。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。
+`0.1.0` 已发布标签：`:<version>`（如 `0.1.0`）、`:<version>-lite`、`:lite`、`:latest` 都是精简版；`:<version>-full` 和 `:full` 带远程桌面、Chromium、本地向量和 OCR。两种变体都在 CI 中做过冒烟。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。
 
 ### 国内镜像加速
 

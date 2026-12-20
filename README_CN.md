@@ -254,7 +254,7 @@ docker run -d --name lingdawork \
   ghcr.io/lingda-ai/lingdawork:0.1.0-lite
 ```
 
-`-lite` 镜像已在 CI 中做启动与健康检查，体积更小；不包含远程桌面、Chromium 浏览器、本地向量与 OCR 模型。需要这些能力时，用 `--build-arg LINGDAWORK_IMAGE_VARIANT=full` 本地构建 `full` 变体。
+`-lite` 镜像已在 CI 中做启动与健康检查，体积更小；不包含远程桌面、Chromium 浏览器、本地向量与 OCR 模型。需要这些能力时直接使用已发布的 `ghcr.io/lingda-ai/lingdawork:0.1.0-full`（或 `:full`），也可以本地构建 `full` 变体。
 
 ```bash
 # 或从源码构建并启动
