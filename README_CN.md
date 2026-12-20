@@ -106,6 +106,7 @@ LingDaWork 不依赖外部消息队列或中间件，而是通过进程内的 `H
 - 多用户 JWT 认证，支持管理员角色
 - 首次运行向导（`lingdawork init`）
 - 交互式 API 文档：`/api/docs`（默认关闭 — 在 `config.json` 中设置 `"enable_api_docs": true` 开启）
+- 可选 Prometheus 指标：`GET /api/metrics`，设置 `LINGDAWORK_METRICS_TOKEN` 后启用 Bearer 鉴权
 
 ### 专家
 - 每位用户可创建多个专家；各自拥有独立工作区、供应商、通道和定时任务

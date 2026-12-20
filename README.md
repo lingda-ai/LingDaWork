@@ -106,6 +106,7 @@ Instead of an external queue or message broker, LingDaWork routes every surface 
 - Multi-user JWT authentication with admin role
 - First-run setup wizard (`lingdawork init`)
 - Interactive API docs at `/api/docs` (off by default — set `"enable_api_docs": true` in `config.json` to enable)
+- Optional Prometheus metrics at `GET /api/metrics`, enabled by `LINGDAWORK_METRICS_TOKEN` with bearer auth
 
 ### Experts
 - Multiple experts per user; each has its own workspace, providers, channels, and cron

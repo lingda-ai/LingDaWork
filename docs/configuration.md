@@ -192,6 +192,7 @@ Each variable, when set, takes precedence over the matching key in
 | `LINGDAWORK_CAPTCHA_V3_MIN_SCORE` | float | `0.5` | Minimum `recaptcha-v3` score; admin UI is read-only |
 | `LINGDAWORK_DEFAULT_TIMEZONE` | IANA tz | `Asia/Shanghai` | Default timezone for display, scheduling, and harness (`cron_timezone` / `LINGDAWORK_CRON_TIMEZONE` still accepted) |
 | `LINGDAWORK_CORS_ORIGINS` | comma-sep list | empty | Permitted CORS origins for the dashboard / external callers |
+| `LINGDAWORK_METRICS_TOKEN` | string | empty | Bearer token for `GET /api/metrics`; empty disables the endpoint (404). Prometheus should send `Authorization: Bearer <token>`; do not put it in a query string |
 | `LINGDAWORK_ENABLE_DASHBOARD` | bool | `true` | Serve the built React SPA at `/` |
 | `LINGDAWORK_THEME` | string | unset | Override `config.json` `theme` for this process. Unset leaves the file value |
 | `LINGDAWORK_ENABLE_API_DOCS` | bool | `false` | Expose Scalar API docs at `/api/docs` |
@@ -223,6 +224,9 @@ Invalid integer values are logged and ignored — the on-disk default
 remains in effect. `database_env_configured()` returns `True` when any
 `LINGDAWORK_DATABASE_*` is set, which lets `LingDaWorkServer.start()` pick the
 configured backend at boot.
+
+`LINGDAWORK_METRICS_TOKEN` is read directly by the metrics router; it has no
+`config.json` counterpart.
 
 **Docker Compose:** put `LINGDAWORK_DATABASE_*` in `deploy/docker/.env` *and* ensure
 they are listed under `environment:` in `deploy/docker/docker-compose.yml`

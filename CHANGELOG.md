@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 新增
+- 新增可选的 Prometheus 文本指标端点 `GET /api/metrics`：设置 `LINGDAWORK_METRICS_TOKEN` 后启用，使用 Bearer 令牌鉴权；未设置时端点返回 404。指标仅包含低基数进程计数，不暴露用户、Agent 或租户标识。
+- Compose 与 Helm 增加指标令牌配置入口；Helm 通过 `metrics.enabled` 和 `metrics.existingSecret` 从 Secret 注入，不在 values 中保存令牌。
+
 ### 修复
 - 公开发行渠道核验遇到 TLS 握手超时或 DNS 失败时按渠道 FAIL 报告，并自动重试，不再整脚本崩溃。
 - README 更正 0.1.0 桌面安装包状态：已提供 6 平台未签名安装包，并说明 Gitee 100MB 附件上限导致桌面包只发布在 GitHub。

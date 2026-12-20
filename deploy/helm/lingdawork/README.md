@@ -45,6 +45,7 @@ helm upgrade --install lingdawork oci://ghcr.io/lingda-ai/lingdawork/charts/ling
 | `config.timezone` | Optional | Default `Asia/Shanghai` |
 | `postgresql.enabled` | Optional | Default true deploys pgvector. Set false and set `database.host` for a managed database |
 | `shm.enabled` | On for the full image | Leave false for the lite image. The virtual desktop, local embeddings, and OCR need a `<version>-full` tag and this flag |
+| `metrics.enabled` | Optional | Set true and point `metrics.existingSecret` at a Secret keyed by `token` (default key) to enable `GET /api/metrics` with `Authorization: Bearer <token>` |
 
 The admin password must be at least 8 characters, contain both letters and digits, and must not be a common password. Otherwise no admin is created and each Pod starts the setup wizard on its own. After the first boot, changing `lingdawork-admin` does not change the console password already stored. Changing `lingdawork-pg` does not change the database role already stored in the volume. Change that role with `ALTER USER`, then update the Secret. Change the console password after you sign in.
 

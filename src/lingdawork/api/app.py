@@ -348,6 +348,7 @@ def build_app(server: LingDaWorkServer) -> FastAPI:
     from lingdawork.api.routers.decision import router as decision_router
     from lingdawork.api.routers.filesystem import router as filesystem_router
     from lingdawork.api.routers.memory_defaults import router as memory_defaults_router
+    from lingdawork.api.routers.metrics import router as metrics_router
     from lingdawork.api.routers.observability import router as observability_router
     from lingdawork.api.routers.providers import admin_router as admin_providers_router
     from lingdawork.api.routers.security import router as security_router
@@ -370,6 +371,7 @@ def build_app(server: LingDaWorkServer) -> FastAPI:
             _RouterMount(preferences.router, "/api", ["auth"]),
             _RouterMount(i18n.router, "/api", ["i18n"]),
             _RouterMount(health.router, "/api/health", ["health"]),
+            _RouterMount(metrics_router, "/api/metrics", ["metrics"]),
             _RouterMount(invites.admin_router, "/api/users/invites", ["users"]),
             _RouterMount(user_roles.router, "/api/users/roles", ["users"]),
             _RouterMount(user_groups.router, "/api/user-groups", ["users"]),

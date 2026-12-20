@@ -66,6 +66,7 @@ bash deploy/docker/docker_build.sh
 | `HOME` | `/data` | Must be `/data` so `~/.lingdawork` maps to the data volume |
 | `LINGDAWORK_PORT` | `8088` | HTTP listen port |
 | `LINGDAWORK_DEFAULT_PASSWORD` | _(unset)_ | First-run admin password (≥8 chars, letters + digits). Valid → `lingdawork init`; unset or rejected → web setup wizard |
+| `LINGDAWORK_METRICS_TOKEN` | _(unset)_ | Bearer token for `GET /api/metrics`; unset hides the endpoint (404) |
 | `LINGDAWORK_ADMIN_USERNAME` | `admin` | Initial admin username |
 | `LINGDAWORK_DATABASE_URL` | — | PostgreSQL DSN (or other `LINGDAWORK_DATABASE_*`; see [configuration.md](../docs/configuration.md)) |
 | `LINGDAWORK_DATABASE_DRIVER` | — | `sqlite` \| `postgresql` when overriding defaults via env |

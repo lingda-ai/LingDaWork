@@ -30,6 +30,13 @@ secrets:
   database: lingdawork-pg
   admin: lingdawork-admin
 
+# Prometheus metrics are opt-in. Create a Secret with a long bearer token first,
+# then set existingSecret. Leave enabled false to keep /api/metrics hidden (404).
+metrics:
+  enabled: false
+  existingSecret: ""
+  tokenKey: token
+
 # Connect LingDaWork replicas to an existing CubeSandbox service.
 cubeSandbox:
   enabled: false

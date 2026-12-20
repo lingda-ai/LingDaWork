@@ -174,12 +174,32 @@ pg_restore --clean --if-exists --no-owner \
 | 存活 | `GET /api/health` | 30s 探针；连续 3 次失败告警 |
 | 数据库 | health 里的 `db` | `false` 立即告警 |
 | 指标快照 | `GET /api/admin/metrics`（管理员令牌） | 采集消息、错误、定时任务计数 |
+| Prometheus | `GET /api/metrics`（Bearer） | 设置 `LINGDAWORK_METRICS_TOKEN` 后启用；未设置返回 404 |
 | 日志 | `docker logs` / `journalctl -u lingdawork` / `kubectl logs` | 保留 7–30 天，错误日志单独告警 |
 | 磁盘 | 数据目录 `df -h` | 低于 10% 或 5 GiB 告警 |
 | 备份 | `backups/` 最新文件年龄 | 超过 26h 告警（日备份） |
 | 证书 | Ingress / 反向代理 | 到期前 30 天告警 |
 
-当前版本没有 Prometheus `/metrics` 端点；企业监控用 HTTP 探针、`/api/admin/metrics` 和管理员日志采集。若需要标准 Prometheus 指标，作为后续版本增强。
+设置 `LINGDAWORK_METRICS_TOKEN` 后，`GET /api/metrics` 提供 Prometheus 文本格式；未设置时端点返回 `404`，令牌错误返回 `401`。指标只包含进程级低基数计数（消息、流错误、定时任务、活跃 Agent、数据库绑定、运行时长和版本），不包含用户名、Agent ID 或租户 ID，避免标签爆炸。
+
+```bash
+export LINGDAWORK_METRICS_TOKEN='<long-random-token>'
+curl -fsS -H "Authorization: Bearer $LINGDAWORK_METRICS_TOKEN" \
+  http://127.0.0.1:8088/api/metrics
+```
+
+Prometheus 抓取示例：
+
+```yaml
+scrape_configs:
+  - job_name: lingdawork
+    authorization:
+      credentials_file: /etc/prometheus/lingdawork-token
+    static_configs:
+      - targets: ["lingdawork:8088"]
+```
+
+不要把令牌放进 URL 查询参数或提交到仓库；Compose 通过 `LINGDAWORK_METRICS_TOKEN` 环境变量注入，Kubernetes 建议从 Secret 注入同名变量。
 
 反向代理要放行 WebSocket，并把读超时设到至少 3600s；否则长对话和远程桌面会随机断开。
 

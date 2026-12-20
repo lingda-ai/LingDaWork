@@ -85,6 +85,13 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.secrets.admin }}
                   key: username
+            {{- if .Values.metrics.enabled }}
+            - name: LINGDAWORK_METRICS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "metrics.existingSecret is required when metrics.enabled" .Values.metrics.existingSecret | quote }}
+                  key: {{ .Values.metrics.tokenKey | quote }}
+            {{- end }}
             - name: LINGDAWORK_DEFAULT_TIMEZONE
               value: {{ .Values.config.timezone | quote }}
             - name: LINGDAWORK_CORS_ORIGINS

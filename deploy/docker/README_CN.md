@@ -66,6 +66,7 @@ bash deploy/docker/docker_build.sh
 | `HOME` | `/data` | 必须为 `/data`，数据目录映射到 `~/.lingdawork` |
 | `LINGDAWORK_PORT` | `8088` | HTTP 服务端口 |
 | `LINGDAWORK_DEFAULT_PASSWORD` | _(未设置)_ | 首次管理员密码（≥8 位，字母+数字）。合格则 `lingdawork init` 建账号；未设置或不合格则走 Web 设置向导 |
+| `LINGDAWORK_METRICS_TOKEN` | _(未设置)_ | `GET /api/metrics` 的 Bearer 令牌；未设置时端点返回 404（关闭） |
 | `LINGDAWORK_ADMIN_USERNAME` | `admin` | 首次管理员用户名 |
 | `LINGDAWORK_DATABASE_URL` | — | PostgreSQL DSN（或其他 `LINGDAWORK_DATABASE_*`，见 [configuration.md](../docs/configuration.md)） |
 | `LINGDAWORK_DATABASE_DRIVER` | — | 通过环境变量覆盖时：`sqlite` \| `postgresql` |
