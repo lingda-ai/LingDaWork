@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -48,17 +49,29 @@ def version() -> str:
 
 def get(url: str, headers: dict[str, str] | None = None) -> tuple[int, bytes]:
     request = urllib.request.Request(url, headers=headers or {})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.status, response.read()
-    except urllib.error.HTTPError as error:
-        return error.code, b""
+    last_error: OSError | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status, response.read()
+        except urllib.error.HTTPError as error:
+            return error.code, b""
+        except OSError as error:
+            # Timeouts and DNS/TLS failures are channel failures, not crashes.
+            # Retry once or twice; public registries occasionally drop a TLS
+            # handshake under load.
+            last_error = error
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+    return 0, str(last_error).encode()
 
 
 def check_page(label: str, url: str) -> tuple[str, str, str]:
-    status, _ = get(url)
+    status, body = get(url)
     if status == 200:
         return ("OK", label, url)
+    if status == 0:
+        return ("FAIL", label, f"network error: {body.decode(errors='replace')}: {url}")
     return ("FAIL", label, f"HTTP {status}: {url}")
 
 
@@ -78,6 +91,8 @@ def check_manifest(label: str, repository: str, reference: str) -> tuple[str, st
         )
         if status == 200 and body:
             return ("OK", label, f"{repository}:{reference}")
+        if status == 0:
+            return ("FAIL", label, f"network error: {body.decode(errors='replace')}: {repository}:{reference}")
         return ("FAIL", label, f"HTTP {status}: {repository}:{reference}")
     except Exception as error:  # noqa: BLE001 - report the network error, do not crash
         return ("FAIL", label, f"{error}: {repository}:{reference}")
@@ -96,6 +111,8 @@ def check_multiarch(label: str, repository: str, reference: str) -> tuple[str, s
             {"Authorization": f"Bearer {token}", "Accept": MANIFEST_ACCEPT},
         )
         if status != 200 or not body:
+            if status == 0:
+                return ("FAIL", label, f"network error: {body.decode(errors='replace')}: {repository}:{reference}")
             return ("FAIL", label, f"HTTP {status}: {repository}:{reference}")
         data = json.loads(body)
         platforms: set[str] = set()
@@ -126,6 +143,8 @@ def check_pypi() -> tuple[str, str, str]:
         data = json.loads(body)
         releases = data.get("releases", {})
         return ("OK", "PyPI", f"{PYPI_NAME} {data['info']['version']}（{len(releases)} 个版本）")
+    if status == 0:
+        return ("FAIL", "PyPI", f"network error: {body.decode(errors='replace')}")
     return ("FAIL", "PyPI", f"HTTP {status}")
 
 
