@@ -82,6 +82,8 @@ jobs:
   smoke:
     needs: build
     runs-on: ubuntu-latest
+    env:
+      VARIANT: ${{ github.event.inputs.variant || 'lite' }}
     steps:
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -91,10 +93,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull image
-        run: docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite
+        run: docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT}
 
       - name: Version check
-        run: docker run --rm ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite lingdawork --version
+        run: docker run --rm ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT} lingdawork --version
 
       - name: Boot and health check
         run: |
@@ -106,7 +108,7 @@ jobs:
             -v /tmp/lingdawork-smoke:/data/.lingdawork \
             -e HOME=/data \
             -e LINGDAWORK_DEFAULT_PASSWORD=SmokeTest2026! \
-            ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite
+            ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT}
           ok=0
           for i in $(seq 1 45); do
             if curl -fsS http://127.0.0.1:18088/api/health; then ok=1; break; fi
