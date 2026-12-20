@@ -13,6 +13,7 @@
 - Helm chart 增加可选的 Prometheus Operator `ServiceMonitor`，复用指标端点 Bearer 令牌 Secret；未安装 CRD 时默认关闭。
 
 ### 修复
+- 安装脚本默认从 GitHub Release 下载 wheel，并保留 `--from-pypi`；PyPI 上架前不再默认执行会失败的 `pip install lingdawork`。
 - 公开发行渠道核验遇到 TLS 握手超时或 DNS 失败时按渠道 FAIL 报告，并自动重试，不再整脚本崩溃。
 - README 更正 0.1.0 桌面安装包状态：已提供 6 平台未签名安装包，并说明 Gitee 100MB 附件上限导致桌面包只发布在 GitHub。
 
