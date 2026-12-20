@@ -7,7 +7,7 @@
 ```bash
 # 镜像与 CLI 可用
 docker pull ghcr.io/lingda-ai/lingdawork:0.1.0-lite
-docker run --rm ghcr.io/lingda-ai/lingdawork:0.1.0-lite lingdawork --version
+docker run --rm --entrypoint lingdawork ghcr.io/lingda-ai/lingdawork:0.1.0-lite --version
 
 # 数据目录、端口、数据库
 install -d -m 700 /srv/lingdawork
@@ -39,8 +39,8 @@ bash scripts/ops_smoke.sh \
 # 主机安装
 lingdawork backup create --include-chats
 
-# Docker
-docker exec -it lingdawork lingdawork backup create --include-chats
+# Docker（非交互，适合脚本/值班）
+docker exec lingdawork lingdawork backup create --include-chats
 ```
 
 默认备份数据库、配置、专家工作区、技能包、插件和知识库文件；**聊天历史默认不包含**，需要完整恢复对话时加 `--include-chats`。归档默认写到 `~/.lingdawork/backups/`（容器内是 `/data/.lingdawork/backups/`）。
@@ -80,7 +80,7 @@ pg_dump -Fc --dbname "$LINGDAWORK_DATABASE_URL" \
 docker inspect --format '{{index .RepoDigests 0}}' lingdawork
 
 # 升级前先备份
-docker exec -it lingdawork lingdawork backup create --include-chats
+docker exec lingdawork lingdawork backup create --include-chats
 
 docker pull ghcr.io/lingda-ai/lingdawork:0.1.0-lite
 docker stop lingdawork && docker rm lingdawork
@@ -147,7 +147,7 @@ Docker 中用同一镜像的 `--entrypoint lingdawork` 执行恢复：
 
 ```bash
 docker stop lingdawork
-docker run --rm -it --entrypoint lingdawork \
+docker run --rm --entrypoint lingdawork \
   -v lingdawork-data:/data/.lingdawork \
   -e HOME=/data \
   ghcr.io/lingda-ai/lingdawork:0.1.0-full \
