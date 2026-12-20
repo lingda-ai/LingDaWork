@@ -18,6 +18,7 @@ LingDaWork 首个独立公开发布版本。此前的 `1.0.x` 版本号继承自
 - Gitee 作为主仓，版本号从 `0.1.0` 起版。
 - GHCR 发布 `0.1.0-lite` / `lite` / `latest` 与 `0.1.0-full` / `full`，两种变体都通过启动和 `/api/health` 冒烟；镜像为 `linux/amd64` + `linux/arm64` 多架构，附带 SBOM、SLSA provenance 与 GitHub 构建来源证明。
 - Helm Chart `0.1.0` 发布到 `oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork`。
+- 新增 `docs/OPERATIONS.md` 运维手册与 `scripts/ops_smoke.sh` 只读巡检脚本，覆盖备份、升级、回滚、恢复和故障排查。
 - `make release-verify-channels` 逐项核验 Gitee、GitHub、GHCR、Helm 与 PyPI，并检查 `:lite`/`:full` 的 `linux/amd64` + `linux/arm64` 清单与 attestation。
 - GitHub Release 附 6 平台桌面安装包与便携包：macOS arm64/x64、Windows arm64/x64、Linux arm64/x64；均未签名，校验和见 `SHA256SUMS-desktop.txt`。
 

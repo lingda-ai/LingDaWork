@@ -242,6 +242,8 @@ Open **http://127.0.0.1:8088**. With Docker, a valid `LINGDAWORK_DEFAULT_PASSWOR
 
 ### Docker (recommended for production)
 
+Upgrade, backup, rollback and incident runbook: **[docs/OPERATIONS.md](docs/OPERATIONS.md)** (Chinese).
+
 **Pull the community image (fastest)**
 
 ```bash

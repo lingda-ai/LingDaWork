@@ -242,6 +242,8 @@ lingdawork service start
 
 ### Docker（推荐用于生产部署）
 
+生产升级、备份、回滚和故障排查见 **[docs/OPERATIONS.md](docs/OPERATIONS.md)**。
+
 **直接拉取社区镜像（最快）**
 
 ```bash
