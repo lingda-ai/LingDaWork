@@ -17,6 +17,8 @@ on:
 permissions:
   contents: read
   packages: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -26,6 +28,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -64,12 +82,15 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
           file: deploy/docker/Dockerfile
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
+          sbom: true
+          provenance: mode=max
           tags: ${{ steps.meta.outputs.tags }}
           build-args: |
             LINGDAWORK_IMAGE_VARIANT=${{ env.VARIANT }}
@@ -79,12 +100,31 @@ jobs:
           cache-from: type=gha,scope=lingdawork-${{ env.VARIANT }}
           cache-to: type=gha,mode=max,scope=lingdawork-${{ env.VARIANT }}
 
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ steps.meta.outputs.image }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
   smoke:
     needs: build
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux/amd64, linux/arm64]
     env:
       VARIANT: ${{ github.event.inputs.variant || 'lite' }}
     steps:
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -93,10 +133,15 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull image
-        run: docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT}
+        run: docker pull --platform ${{ matrix.platform }} ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT}
+
+      - name: Manifest platforms
+        run: |
+          docker buildx imagetools inspect ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT} \
+            | grep -E 'linux/(amd64|arm64)'
 
       - name: Version check
-        run: docker run --rm ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT} lingdawork --version
+        run: docker run --rm --platform ${{ matrix.platform }} ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT} lingdawork --version
 
       - name: Boot and health check
         run: |
@@ -104,13 +149,15 @@ jobs:
           NAME=lingdawork-smoke
           docker rm -f "$NAME" >/dev/null 2>&1 || true
           docker run -d --name "$NAME" \
+            --platform ${{ matrix.platform }} \
+            --shm-size=1g \
             -p 18088:8088 \
             -v /tmp/lingdawork-smoke:/data/.lingdawork \
             -e HOME=/data \
             -e LINGDAWORK_DEFAULT_PASSWORD=SmokeTest2026! \
             ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:${VARIANT}
           ok=0
-          for i in $(seq 1 45); do
+          for i in $(seq 1 120); do
             if curl -fsS http://127.0.0.1:18088/api/health; then ok=1; break; fi
             sleep 2
           done

@@ -44,7 +44,7 @@
 # ---------------------------------------------------------------------------
 # 阶段 1 — 前端构建
 # ---------------------------------------------------------------------------
-FROM node:20-slim AS frontend-builder
+FROM --platform=$BUILDPLATFORM node:20-slim AS frontend-builder
 
 ARG NPM_REGISTRY=
 # Vite 生产打包在 rendering chunks 时峰值接近 2GB。2048 会在 GC 压力下以
@@ -72,9 +72,15 @@ RUN NODE_ENV=production NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_
 
 
 # ---------------------------------------------------------------------------
+# 阶段 1.5 — 目标架构 Node 运行时
+# ---------------------------------------------------------------------------
+FROM --platform=$TARGETPLATFORM node:20-slim AS node-runtime
+
+
+# ---------------------------------------------------------------------------
 # 阶段 2 — Python 运行时
 # ---------------------------------------------------------------------------
-FROM python:3.12-slim AS runtime
+FROM --platform=$TARGETPLATFORM python:3.12-slim AS runtime
 
 LABEL maintainer="LingDa"
 LABEL org.opencontainers.image.title="LingDaWork"
@@ -115,10 +121,11 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         ripgrep \
     && rm -rf /var/lib/apt/lists/*
 
-# 技能和专家 shell 会调用 node / npm / npx。从前端构建阶段复用 Node 20。
-# Docker 拷贝会展开软链接，因此 npm / npx 在这里按原路径重建。
-COPY --from=frontend-builder /usr/local/bin/node /usr/local/bin/node
-COPY --from=frontend-builder /usr/local/lib/node_modules /usr/local/lib/node_modules
+# 技能和专家 shell 会调用 node / npm / npx。
+# 前端阶段跑在 BUILDPLATFORM（amd64），它的 Node 二进制不能拷进 arm64 运行时；
+# 单独拉一个 TARGETPLATFORM 的 Node 20 只取运行时文件（阶段定义在 runtime 之前）。
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-runtime /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
     && node --version && npm --version && npx --version
