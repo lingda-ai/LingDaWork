@@ -122,6 +122,7 @@ GitHub 仅作镜像：
 - 推送 `public-release:main` 和 `v*` 标签。
 - GitHub Release 可复用 Gitee 的制品，但必须重新上传并核对 SHA256。
 - 不在 GitHub 保存企业版代码、私有历史或客户交付物。
+- 桌面安装包由 `.github/workflows/lingdawork-desktop.yml` 构建，`0.1.0` 已附上 macOS（arm64/x64）、Windows（arm64/x64）、Linux（arm64/x64）的 dmg/zip、exe、deb/rpm 与 6 个便携 zip。安装包未签名、未公证；COS 镜像未配置时该步骤失败不影响 GitHub Release 附件。
 
 ## 8. 发布后检查
 

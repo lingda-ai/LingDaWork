@@ -19,6 +19,7 @@ LingDaWork 首个独立公开发布版本。此前的 `1.0.x` 版本号继承自
 - GHCR 发布 `0.1.0-lite` / `lite` / `latest` 与 `0.1.0-full` / `full`，两种变体都通过启动和 `/api/health` 冒烟。
 - Helm Chart `0.1.0` 发布到 `oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork`。
 - `make release-verify-channels` 逐项核验 Gitee、GitHub、GHCR、Helm 与 PyPI。
+- GitHub Release 附 6 平台桌面安装包与便携包：macOS arm64/x64、Windows arm64/x64、Linux arm64/x64；均未签名。
 
 ### 变更
 - README、PyPI 元数据与贡献指南的仓库链接切换到 Gitee 主仓。
