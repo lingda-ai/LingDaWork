@@ -238,7 +238,7 @@ lingdawork run --host 0.0.0.0 --port 8088
 lingdawork service start
 ```
 
-Open **http://127.0.0.1:8088**. With Docker, a valid `LINGDAWORK_DEFAULT_PASSWORD` creates the admin on first boot (credentials in `/data/.octop/credential.txt`); if it is unset or rejected, open the setup wizard (unlock password in `/data/.octop/lingdawork-login.txt`). Interactive `lingdawork init` / the setup wizard asks you to choose a password (≥8 characters, letters and digits).
+Open **http://127.0.0.1:8088**. With Docker, a valid `LINGDAWORK_DEFAULT_PASSWORD` creates the admin on first boot (credentials in `/data/.lingdawork/credential.txt`); if it is unset or rejected, open the setup wizard (unlock password in `/data/.lingdawork/lingdawork-login.txt`). Interactive `lingdawork init` / the setup wizard asks you to choose a password (≥8 characters, letters and digits).
 
 ### Docker (recommended for production)
 
@@ -259,7 +259,7 @@ docker run -d \
   lingdawork:latest
 ```
 
-Open `http://localhost:8088`. A valid `LINGDAWORK_DEFAULT_PASSWORD` creates the admin on first boot and writes credentials to `/data/.octop/credential.txt`. If it is unset or rejected by the password policy, no admin is created — complete the setup wizard (unlock password in `/data/.octop/lingdawork-login.txt`). Override the username via `LINGDAWORK_ADMIN_USERNAME`.
+Open `http://localhost:8088`. A valid `LINGDAWORK_DEFAULT_PASSWORD` creates the admin on first boot and writes credentials to `/data/.lingdawork/credential.txt`. If it is unset or rejected by the password policy, no admin is created — complete the setup wizard (unlock password in `/data/.lingdawork/lingdawork-login.txt`). Override the username via `LINGDAWORK_ADMIN_USERNAME`.
 
 The Helm chart for a shared PostgreSQL and multiple replicas is documented in [deploy/helm/lingdawork/README.md](deploy/helm/lingdawork/README.md). Install it from `oci://ghcr.io/lingdaai/lingdawork/charts/lingdawork`.
 

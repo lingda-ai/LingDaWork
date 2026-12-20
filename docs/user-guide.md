@@ -131,7 +131,7 @@ docker run -d \
 | `LINGDAWORK_ADMIN_USERNAME` | `admin` | 首次运行管理员用户名 |
 | `LINGDAWORK_DATA` | `~/.lingdawork` | 宿主机数据目录（compose 挂载）。不设置则仍挂当前用户的 `~/.lingdawork`，升级不用改配置、不用迁数据 |
 
-> 未设置或不合格的 `LINGDAWORK_DEFAULT_PASSWORD` 不会静默换成随机管理员密码；打开页面走设置向导，向导口令在 `/data/.octop/lingdawork-login.txt`。
+> 未设置或不合格的 `LINGDAWORK_DEFAULT_PASSWORD` 不会静默换成随机管理员密码；打开页面走设置向导，向导口令在 `/data/.lingdawork/lingdawork-login.txt`。
 
 多副本怎么工作、虚拟机和 Kubernetes 怎么装，见 [cluster_CN.md](cluster_CN.md)。Kubernetes 的安装参数见 [deploy/helm/lingdawork/README_CN.md](../deploy/helm/lingdawork/README_CN.md)。
 
@@ -301,7 +301,7 @@ lingdawork provider --help     # 供应商增删改查帮助
 
 打开 **http://127.0.0.1:8088**，使用向导创建的账号登录。
 
-> ⚠️ **安全提醒**：Docker 若未设置合格的 `LINGDAWORK_DEFAULT_PASSWORD`，首次打开会进入设置向导（向导口令在 `/data/.octop/lingdawork-login.txt`，可用 `docker exec <容器> cat /data/.octop/lingdawork-login.txt` 查看）。无论哪种方式，都请尽快在 **个人设置 → 修改密码** 中更换，避免服务暴露到公网时被未授权访问。
+> ⚠️ **安全提醒**：Docker 若未设置合格的 `LINGDAWORK_DEFAULT_PASSWORD`，首次打开会进入设置向导（向导口令在 `/data/.lingdawork/lingdawork-login.txt`，可用 `docker exec <容器> cat /data/.lingdawork/lingdawork-login.txt` 查看）。无论哪种方式，都请尽快在 **个人设置 → 修改密码** 中更换，避免服务暴露到公网时被未授权访问。
 
 ![图 5.1 — 登录页面](assets/use-01-login.png)
 
@@ -379,15 +379,15 @@ LingDaWork 支持两个方向的 ACP 集成：
 
 ### 5.9 远程桌面与浏览器 AI
 
-在 **控制台 → 控制（Control）** 页面中可使用：
+在 **环境 → 远程桌面 / 工作台** 页面中可使用：
 
 - **远程桌面**：实时查看屏幕并控制键鼠，支持 Linux / Windows / macOS；无图形的 Linux 可一键创建隔离桌面，适合远程办公与 GUI 软件操作。
 
 ![图 5.7 — 远程桌面](assets/use-07-remote-desktop.png)
 
-- **浏览器 AI+**：基于 Chromium 的无头会话，支持网页自动化、截图与远程浏览，内置 AI 助手与技能录制。
+- **工作台 / 浏览器**：基于 Chromium 的无头会话，支持网页自动化、截图与远程浏览，内置 AI 助手与技能录制。
 
-![图 5.8 — 浏览器 AI+](assets/use-08-browser-ai.png)
+![图 5.8 — 工作台 / 浏览器](assets/use-08-browser-ai.png)
 
 ---
 
