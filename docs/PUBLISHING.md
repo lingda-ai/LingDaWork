@@ -82,6 +82,7 @@ Gitee 为主仓，Release 手工发布：
 
 社区镜像由 `.github/workflows/publish-ghcr.yml` 构建，默认 `lite` 变体：
 
+- `ghcr.io/lingda-ai/lingdawork:0.1.0`（Helm `appVersion` 与 FnOS 默认标签）
 - `ghcr.io/lingda-ai/lingdawork:0.1.0-lite`
 - `ghcr.io/lingda-ai/lingdawork:lite`
 - `ghcr.io/lingda-ai/lingdawork:latest`（等同当前 lite）
@@ -97,7 +98,20 @@ docker build -f deploy/docker/Dockerfile \
   -t lingdawork:full .
 ```
 
-## 6. GitHub 镜像
+## 6. Helm Chart
+
+Chart 发布工作流是 `.github/workflows/helm-publish.yml`，推送到同一个 GHCR：
+
+```bash
+helm upgrade --install lingdawork \
+  oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork \
+  --version 0.1.0 -n lingdawork --create-namespace \
+  -f my-values.yaml
+```
+
+`0.1.0` 已实际发布，OCI manifest 可匿名拉取。手动补发时在 `main` 运行 `helm-publish` 并填 `tag=v0.1.0`：版本取自输入标签，chart 源码取当前 ref，不需要移动不可变的 Release tag。chart 的 `appVersion` 是 `0.1.0`，对应已发布的 lite 镜像；需要完整版时把 `image.tag` 设为本地构建并推送的 `full` 标签。
+
+## 7. GitHub 镜像
 
 GitHub 仅作镜像：
 
@@ -106,7 +120,7 @@ GitHub 仅作镜像：
 - GitHub Release 可复用 Gitee 的制品，但必须重新上传并核对 SHA256。
 - 不在 GitHub 保存企业版代码、私有历史或客户交付物。
 
-## 7. 发布后检查
+## 8. 发布后检查
 
 - `pip install` 与 `uv sync` 两条安装路径。`0.1.0` 已在干净 venv 中从 wheel 安装，`lingdawork --version`、`init`、`run`、`/api/health` 均通过。
 - `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
@@ -114,7 +128,7 @@ GitHub 仅作镜像：
 - PyPI 项目页、版本页、文件校验和。
 - 记录下载量、Issue、安装失败反馈，作为下一版输入。
 
-## 8. 回滚
+## 9. 回滚
 
 - PyPI 不允许删除已上传文件，只能 yank 版本；必要时发布修复版。
 - Gitee Release 可删除附件或整个 Release，但不要复用同一版本号。
