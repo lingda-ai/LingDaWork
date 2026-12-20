@@ -12,7 +12,8 @@ name: Helm Publish
 # 触发路径与 publish-ghcr.yml 相同：
 #   1. 人工推送 v* tag → on.push.tags
 #   2. Auto Tag 用 GITHUB_TOKEN 推 tag 后显式 workflow_dispatch（token push 不会触发 push 工作流）
-#   3. 在任意 ref 上 Run workflow，填 tag=vX.Y.Z。版本以输入的 tag 为准，并检出该 tag。
+#   3. 在任意 ref 上 Run workflow，填 tag=vX.Y.Z。版本以输入的 tag 为准；
+#      手动触发时使用当前 ref 的 chart 源码，便于补发已发布版本的 chart。
 on:
   push:
     tags:
@@ -62,7 +63,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ steps.ver.outputs.tag }}
+          # Manual dispatch may publish an existing version from current main,
+          # so chart fixes do not require moving an immutable release tag.
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || steps.ver.outputs.tag }}
 
       - name: Set up Helm
         uses: azure/setup-helm@v5
