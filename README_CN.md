@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-banner-zh.png" alt="LingDaWork Banner" width="600" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-banner-zh.png" alt="LingDaWork Banner" width="600" />
 </p>
 
 <p align="center">
@@ -10,7 +10,6 @@
   <a href="https://www.python.org/downloads/"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange" /></a>
-  <a href="https://pypi.org/project/lingdawork/"><img src="https://img.shields.io/pypi/v/lingdawork" alt="PyPI" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community"><img alt="Gitee" src="https://img.shields.io/badge/Gitee-LingDaWork-c71d23" /></a>
 </p>
@@ -411,7 +410,7 @@ OpenAI 兼容 API、DashScope（千问）、Ollama 等预设 — 在控制台或
 `lingdawork run` 启动后访问 **http://127.0.0.1:8088**。
 
 <p align="center">
-  <img src="docs/assets/readme-chat-zh.png" alt="LingDaWork Web 控制台" width="800" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-chat-zh.png" alt="LingDaWork Web 控制台" width="800" />
   <br /><sub>界面示意图，实际界面以运行版本为准；首发后将替换为实机截图。</sub>
 </p>
 
@@ -557,7 +556,7 @@ cd dashboard && npx tsc -b
 微信搜一搜「腾讯LingDaWork」，或扫码：
 
 <p align="center">
-  <img src="docs/assets/wechat-lingdawork.png" alt="微信搜一搜腾讯LingDaWork" width="480" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/wechat-lingdawork.png" alt="微信搜一搜腾讯LingDaWork" width="480" />
 </p>
 
 ### 客户企业微信群
@@ -565,7 +564,7 @@ cd dashboard && npx tsc -b
 如需加入客户企业微信服务群，请扫码：
 
 <p align="center">
-  <img src="docs/assets/qrcode.png" alt="客户企业微信服务群二维码" width="220" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/qrcode.png" alt="客户企业微信服务群二维码" width="220" />
 </p>
 
 > 请扫码进入工作群，如有任何疑问或需求，请直接联系群管理员对接处理。
@@ -579,5 +578,5 @@ cd dashboard && npx tsc -b
 感谢所有贡献者：
 
 <a href="https://github.com/lingdaai/lingdawork/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=lingdaai/lingdawork" />
+  <img src="https://contrib.rocks/image?repo=lingda-ai/LingDaWork" />
 </a>

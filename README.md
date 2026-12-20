@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-banner.png" alt="LingDaWork Banner" width="600" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-banner.png" alt="LingDaWork Banner" width="600" />
 </p>
 
 <p align="center">
@@ -10,7 +10,6 @@
   <a href="https://www.python.org/downloads/"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange" /></a>
-  <a href="https://pypi.org/project/lingdawork/"><img src="https://img.shields.io/pypi/v/lingdawork" alt="PyPI" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
   <a href="https://gitee.com/linzhengtong/LingDaWork-Community"><img alt="Gitee" src="https://img.shields.io/badge/Gitee-LingDaWork-c71d23" /></a>
 </p>
@@ -415,7 +414,7 @@ Full reference: **[docs/cli.md](docs/cli.md)**.
 After `lingdawork run`, open **http://127.0.0.1:8088**.
 
 <p align="center">
-  <img src="docs/assets/readme-chat.png" alt="LingDaWork Web Dashboard" width="800" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-chat.png" alt="LingDaWork Web Dashboard" width="800" />
   <br /><sub>UI illustration. The shipped interface may differ; screenshots will be refreshed after the first release.</sub>
 </p>
 
@@ -563,7 +562,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 Search for **腾讯LingDaWork** in WeChat, or scan:
 
 <p align="center">
-  <img src="docs/assets/wechat-lingdawork.png" alt="WeChat search for 腾讯LingDaWork" width="480" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/wechat-lingdawork.png" alt="WeChat search for 腾讯LingDaWork" width="480" />
 </p>
 
 ### WeCom Customer Group (CN)
@@ -571,7 +570,7 @@ Search for **腾讯LingDaWork** in WeChat, or scan:
 For the customer WeCom support group, scan:
 
 <p align="center">
-  <img src="docs/assets/qrcode.png" alt="WeCom customer group QR code" width="220" />
+  <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/qrcode.png" alt="WeCom customer group QR code" width="220" />
 </p>
 
 > Please scan the QR code to join the group. For any questions or assistance, please contact the group admin directly.
@@ -585,5 +584,5 @@ This project is licensed under the [MIT License](LICENSE).
 Thanks to all contributors:
 
 <a href="https://github.com/lingdaai/lingdawork/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=lingdaai/lingdawork" />
+  <img src="https://contrib.rocks/image?repo=lingda-ai/LingDaWork" />
 </a>
