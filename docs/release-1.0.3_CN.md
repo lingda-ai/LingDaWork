@@ -62,7 +62,7 @@
 可以直接从 GHCR 安装 chart，无需克隆仓库。打出版本标签时，chart 与镜像一同发布。
 
 ```bash
-helm upgrade --install lingdawork oci://ghcr.io/lingdaai/lingdawork/charts/lingdawork \
+helm upgrade --install lingdawork oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork \
   --version 1.0.3 \
   -n lingdawork \
   --set ingress.host=lingdawork.example.com
