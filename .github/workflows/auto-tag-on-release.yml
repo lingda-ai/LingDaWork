@@ -64,10 +64,10 @@ jobs:
           git push origin "$tag"
 
       # GITHUB_TOKEN tag pushes do not cascade to other workflows. Explicitly
-      # dispatch Release / Docker Publish / Desktop Package / Helm Publish
+      # dispatch Release / Container / Desktop Package / Helm Publish
       # (workflow_dispatch is exempt). FnOS FPK is cascaded from Release after
       # the GitHub Release exists (reuses Release wheel + waits for GHCR image
-      # from Docker Publish). Helm does not wait on the image: the chart only
+      # from Container Publish). Helm does not wait on the image: the chart only
       # records the image tag. Pass tag= so a dispatch whose ref is not refs/tags/v*
       # still satisfies the workflow's job guard.
       # Desktop and FnOS upsert their packages onto the same v* GitHub Release
@@ -80,7 +80,7 @@ jobs:
         run: |
           tag="${{ steps.version.outputs.tag }}"
           gh workflow run release.yml --ref "$tag"
-          gh workflow run docker-publish.yml --ref "$tag"
+          gh workflow run publish-ghcr.yml --ref "$tag" -f variant=lite
           gh workflow run lingdawork-desktop.yml --ref "$tag" \
             -f platforms=all \
             -f attach_release=true

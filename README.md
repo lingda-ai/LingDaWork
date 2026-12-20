@@ -275,7 +275,7 @@ docker run -d \
 
 Open `http://localhost:8088`. A valid `LINGDAWORK_DEFAULT_PASSWORD` creates the admin on first boot and writes credentials to `/data/.lingdawork/credential.txt`. If it is unset or rejected by the password policy, no admin is created — complete the setup wizard (unlock password in `/data/.lingdawork/lingdawork-login.txt`). Override the username via `LINGDAWORK_ADMIN_USERNAME`.
 
-The Helm chart for a shared PostgreSQL and multiple replicas is documented in [deploy/helm/lingdawork/README.md](deploy/helm/lingdawork/README.md). Install it from `oci://ghcr.io/lingdaai/lingdawork/charts/lingdawork`.
+The Helm chart for a shared PostgreSQL and multiple replicas is documented in [deploy/helm/lingdawork/README.md](deploy/helm/lingdawork/README.md). Install it from `oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork`.
 
 > **Password policy:** at least 8 characters with letters and digits.
 
@@ -597,6 +597,6 @@ This project is licensed under the [MIT License](LICENSE).
 
 Thanks to all contributors:
 
-<a href="https://github.com/lingdaai/lingdawork/graphs/contributors">
+<a href="https://github.com/lingda-ai/lingdawork/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=lingda-ai/LingDaWork" />
 </a>

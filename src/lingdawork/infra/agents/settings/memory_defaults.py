@@ -1,6 +1,6 @@
 """Global default memory extraction settings & per-expert inheritance resolver.
 
-Implements lingdaai/LingDaWork#2963:
+Implements lingda-ai/LingDaWork#2963:
 - Admins configure global defaults for the memory extraction model
   (``aux_model``) and retention/skip rules (``extract_keep_rules`` /
   ``extract_skip_rules``) in ``settings["memory_global_defaults"]``.

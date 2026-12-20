@@ -2,14 +2,14 @@ name: Helm Publish
 
 # 版本标签 v* 上把 deploy/helm/lingdawork 打成包，推到与镜像相同的 GHCR。
 # 不另建 HTTP Helm 仓库。安装地址：
-#   oci://ghcr.io/lingdaai/lingdawork/charts/lingdawork
+#   oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork
 #
 # Chart 源码仍在仓库里。克隆后用目录安装；没有仓库的机器用上面的 OCI 地址。
 # 推送时改写版本，不把改写提交回 git：
 #   appVersion = 镜像 tag（v1.0.3b5 → 1.0.3b5）
 #   version    = Helm SemVer（1.0.3b5 → 1.0.3-b5，1.0.3 保持 1.0.3）
 #
-# 触发路径与 docker-publish.yml 相同：
+# 触发路径与 publish-ghcr.yml 相同：
 #   1. 人工推送 v* tag → on.push.tags
 #   2. Auto Tag 用 GITHUB_TOKEN 推 tag 后显式 workflow_dispatch（token push 不会触发 push 工作流）
 #   3. 在任意 ref 上 Run workflow，填 tag=vX.Y.Z。版本以输入的 tag 为准，并检出该 tag。

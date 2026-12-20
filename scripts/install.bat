@@ -8,7 +8,7 @@ if defined LINGDAWORK_HOME (set "LINGDAWORK_HOME=%LINGDAWORK_HOME%") else (set "
 set "LINGDAWORK_VENV=%LINGDAWORK_HOME%\venv"
 set "LINGDAWORK_BIN=%LINGDAWORK_HOME%\bin"
 set "PYTHON_VERSION=3.12"
-if defined LINGDAWORK_REPO (set "LINGDAWORK_REPO=%LINGDAWORK_REPO%") else (set "LINGDAWORK_REPO=https://github.com/lingdaai/LingDaWork.git")
+if defined LINGDAWORK_REPO (set "LINGDAWORK_REPO=%LINGDAWORK_REPO%") else (set "LINGDAWORK_REPO=https://github.com/lingda-ai/LingDaWork.git")
 
 set "ARG_VERSION="
 set "ARG_FROM_SOURCE=0"

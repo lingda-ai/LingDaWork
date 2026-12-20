@@ -9,8 +9,8 @@ description = "LingDaWork: self-hosted multi-user, multi-agent AI workbench (der
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-authors = [{name = "LingDa (lingdaai)"}]
-maintainers = [{name = "LingDa (lingdaai)"}]
+authors = [{name = "LingDa (lingda-ai)"}]
+maintainers = [{name = "LingDa (lingda-ai)"}]
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.27",

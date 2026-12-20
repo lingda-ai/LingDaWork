@@ -75,11 +75,11 @@ _EXTRACT_DEFAULTS: dict[str, Any] = {
     # (follow the agent's effective chat model).
     "aux_model": None,
     "aux_model_mode": "inherit",
-    # Retention / skip guidance for memory extraction (lingdaai/LingDaWork#2963).
+    # Retention / skip guidance for memory extraction (lingda-ai/LingDaWork#2963).
     "extract_rules_mode": "inherit",
     "extract_keep_rules": "",
     "extract_skip_rules": "",
-    # Aux-call options (lingdaai/LingDaWork#1360): how long a memory call may
+    # Aux-call options (lingda-ai/LingDaWork#1360): how long a memory call may
     # wait and how much it may generate. None → harness defaults. These are
     # independent of the idle/interval trigger above, which only decides when
     # extraction fires.

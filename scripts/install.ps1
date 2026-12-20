@@ -20,7 +20,7 @@ $LingDaWorkHome     = if ($env:LINGDAWORK_HOME) { $env:LINGDAWORK_HOME } else { 
 $LingDaWorkVenv     = Join-Path $LingDaWorkHome "venv"
 $LingDaWorkBin      = Join-Path $LingDaWorkHome "bin"
 $PythonVersion = "3.12"
-$LingDaWorkRepo     = if ($env:LINGDAWORK_REPO) { $env:LINGDAWORK_REPO } else { "https://github.com/lingdaai/LingDaWork.git" }
+$LingDaWorkRepo     = if ($env:LINGDAWORK_REPO) { $env:LINGDAWORK_REPO } else { "https://github.com/lingda-ai/LingDaWork.git" }
 
 function Write-Info { param([string]$Message) Write-Host "[lingdawork] " -ForegroundColor Green  -NoNewline; Write-Host $Message }
 function Write-Warn { param([string]$Message) Write-Host "[lingdawork] " -ForegroundColor Yellow -NoNewline; Write-Host $Message }

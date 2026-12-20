@@ -7,8 +7,8 @@ name: Build LingDaWork FPK
 #   - 亦可手动 workflow_dispatch（需对应版本镜像已在 GHCR，且 v* Release 已存在）
 #
 # 制品复用：
-#   - Docker 镜像：不再重建，等待 docker-publish 推送的
-#     ghcr.io/lingdaai/lingdawork:{version|latest}
+#   - Docker 镜像：不再重建，等待 publish-ghcr 推送的
+#     ghcr.io/lingda-ai/lingdawork:{version|latest}
 #   - Native wheel：优先从同版本 GitHub Release（v*）下载；
 #     缺失时再回退到本仓源码构建
 #   - fnpack：fpk / native 用 Actions cache 复用 .verify/fnpack（key 含 FNPACK_VERSION）
@@ -73,7 +73,7 @@ jobs:
           echo "pkg_ver=${VER}" >> "$GITHUB_OUTPUT"
           echo "[version] VER=$VER, TAG=v${VER}"
 
-  # 复用 docker-publish 已推送的镜像，不在此重新 build/push。
+  # 复用 publish-ghcr 已推送的镜像，不在此重新 build/push。
   ensure-image:
     needs: version
     runs-on: ubuntu-latest
@@ -90,7 +90,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Wait for GHCR image from docker-publish
+      - name: Wait for GHCR image from publish-ghcr
         id: wait
         env:
           IMAGE: ${{ needs.version.outputs.image }}

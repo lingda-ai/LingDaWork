@@ -275,7 +275,7 @@ docker run -d \
 
 打开 `http://localhost:8088`。`LINGDAWORK_DEFAULT_PASSWORD` 合格时首次启动会创建管理员，并把凭据写入 `/data/.lingdawork/credential.txt`。未设置或密码被策略拒绝时不自动建账号，打开页面走设置向导（向导口令在 `/data/.lingdawork/lingdawork-login.txt`）。可通过 `LINGDAWORK_ADMIN_USERNAME` 覆盖用户名。
 
-共用 PostgreSQL、多副本的 Kubernetes 安装说明在 [deploy/helm/lingdawork/README_CN.md](deploy/helm/lingdawork/README_CN.md)。安装地址是 `oci://ghcr.io/lingdaai/lingdawork/charts/lingdawork`。
+共用 PostgreSQL、多副本的 Kubernetes 安装说明在 [deploy/helm/lingdawork/README_CN.md](deploy/helm/lingdawork/README_CN.md)。安装地址是 `oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork`。
 
 > **密码策略：** 至少 8 位，且同时包含字母和数字。
 
@@ -591,6 +591,6 @@ cd dashboard && npx tsc -b
 
 感谢所有贡献者：
 
-<a href="https://github.com/lingdaai/lingdawork/graphs/contributors">
+<a href="https://github.com/lingda-ai/lingdawork/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=lingda-ai/LingDaWork" />
 </a>

@@ -12,7 +12,7 @@ This directory contains the Docker build and deployment assets for LingDaWork.
 | `../.dockerignore` | Build context ignore rules (applies to both Podman and BuildKit) |
 | `docker_build.sh` | Build image from source (BuildKit cache enabled by default) |
 | `docker-compose.yml` | One-command local / self-hosted deployment |
-| `docker-compose.cn.yml` | Same stack, pulls `ghcr.nju.edu.cn/lingdaai/lingdawork:latest` (no local build) |
+| `docker-compose.cn.yml` | Same stack, pulls `ghcr.nju.edu.cn/lingda-ai/lingdawork:latest` (no local build) |
 | `docker-compose.postgres.yml` | PostgreSQL (+ pgvector) for dual-backend dev/tests |
 | `docker-compose.cluster.yml` | Lab: one PostgreSQL and two LingDaWork processes with separate data directories |
 | `postgres/init-vector.sql` | Instance-level `CREATE EXTENSION vector` (initdb.d; **not** LingDaWork migrations) |
@@ -45,7 +45,7 @@ docker run -d \
   lingdawork:latest
 ```
 
-Published tags: `ghcr.io/lingdaai/lingdawork:<version>` and `:latest` are the lite image. `:<version>-full` and `:full` add desktop, OCR, and local embedding. A local build is full unless you pass `--build-arg LINGDAWORK_IMAGE_VARIANT=lite`. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image. To use local ONNX embeddings or local OCR in the knowledge base, use `:<version>-full` (see [Knowledge-base dependencies](#knowledge-base-dependencies)).
+Published tags for `0.1.0`: `:<version>` (for example `0.1.0`), `:<version>-lite`, `:lite`, and `:latest` are the lite image. The `full` tags are not published yet; build them locally with `--build-arg LINGDAWORK_IMAGE_VARIANT=full` when you need desktop, OCR, or local embeddings. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image.
 
 ### Faster downloads (China mirrors)
 
@@ -93,7 +93,7 @@ feature.
 
 Dependencies installed from the dashboard into a running container live in its
 writable layer and disappear when that container is recreated. Pull
-`ghcr.io/lingdaai/lingdawork:<version>-full` (or build the default full variant)
+`ghcr.io/lingda-ai/lingdawork:<version>-full` (or build the default full variant)
 instead of relying on runtime installation. Keep the `/data/.lingdawork` volume to
 preserve settings, knowledge indexes and the local embedding model cache. When
 upgrading, keep the `-full` suffix on the new tag: moving to `:<version>` or

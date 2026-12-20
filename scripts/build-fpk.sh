@@ -183,9 +183,9 @@ build_one() {
       image_tag="${FPK_IMAGE_TAG:-${VER}-full}"
     fi
     if [ -f "$compose" ]; then
-      sed -i.bak -E "s#ghcr.io/lingdaai/lingdawork:[^[:space:]]+#ghcr.io/lingdaai/lingdawork:${image_tag}#" "$compose"
+      sed -i.bak -E "s#ghcr.io/lingda-ai/lingdawork:[^[:space:]]+#ghcr.io/lingda-ai/lingdawork:${image_tag}#" "$compose"
       rm -f "${compose}.bak"
-      echo "[build-fpk] compose 镜像: ghcr.io/lingdaai/lingdawork:${image_tag}"
+      echo "[build-fpk] compose 镜像: ghcr.io/lingda-ai/lingdawork:${image_tag}"
     fi
   fi
 

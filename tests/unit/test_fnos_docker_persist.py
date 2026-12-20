@@ -29,8 +29,8 @@ def _pyproject_version() -> str:
 @pytest.mark.parametrize("manifest", [FNOS_DOCKER / "manifest", FNOS_NATIVE / "manifest"])
 def test_fnos_manifest_maintainer_and_tags(manifest: Path) -> None:
     text = manifest.read_text(encoding="utf-8")
-    assert "maintainer=TencentCloud\n" in text
-    assert "maintainer=TencentCloud OrcaKit" not in text
+    assert "maintainer=LingDa\n" in text
+    assert "maintainer=TencentCloud" not in text
     assert "tags=AI,Practical Efficiency" in text
 
 
@@ -49,9 +49,9 @@ def test_build_fpk_lite_pins_the_lite_image_tag() -> None:
 
 
 def test_publish_workflows_keep_lite_when_full_is_incomplete() -> None:
-    docker = (REPO / ".github/workflows/docker-publish.yml").read_text(encoding="utf-8")
+    docker = (REPO / ".github/workflows/publish-ghcr.yml").read_text(encoding="utf-8")
     fnos = (REPO / ".github/workflows/fnos-build-fpk.yml").read_text(encoding="utf-8")
-    assert "until both amd64 and arm64 exist" in docker
+    assert "VERSION}-lite" in docker
     assert 'echo "full=false"' in fnos
     assert "Skipping the full FnOS package" in fnos
     assert "--sync-notes" in fnos
@@ -120,11 +120,11 @@ def test_fnos_docker_compose_uses_trim_data_share_paths() -> None:
     assert "users_loaded" not in text
     assert "pull_policy: missing" in text
     assert "pull_policy: always" not in text
-    assert "ghcr.io/lingdaai/lingdawork:latest" not in text
-    assert "ghcr.io/lingdaai/lingdawork:0.0.0" in text
-    assert f"ghcr.io/lingdaai/lingdawork:{_pyproject_version()}" not in text
+    assert "ghcr.io/lingda-ai/lingdawork:latest" not in text
+    assert "ghcr.io/lingda-ai/lingdawork:0.0.0" in text
+    assert f"ghcr.io/lingda-ai/lingdawork:{_pyproject_version()}" not in text
     build = (REPO / "scripts" / "build-fpk.sh").read_text(encoding="utf-8")
-    assert "ghcr.io/lingdaai/lingdawork:${image_tag}" in build
+    assert "ghcr.io/lingda-ai/lingdawork:${image_tag}" in build
     assert "env_file:" not in text
     volume_lines = [
         line

@@ -40,12 +40,12 @@ LEGACY_MANIFEST = Path(__file__).with_name("legacy_octop_assets.json")
 PUBLIC_URL_WARNINGS = (
     ("README.md", "https://gitee.com/linzhengtong/LingDaWork-Community"),
     ("README_CN.md", "https://gitee.com/linzhengtong/LingDaWork-Community"),
-    ("README.md", "https://github.com/lingdaai/LingDaWork"),
-    ("README_CN.md", "https://github.com/lingdaai/LingDaWork"),
+    ("README.md", "https://github.com/lingda-ai/LingDaWork"),
+    ("README_CN.md", "https://github.com/lingda-ai/LingDaWork"),
     ("README.md", "https://pypi.org/project/lingdawork/"),
     ("README_CN.md", "https://pypi.org/project/lingdawork/"),
-    ("pyproject.toml", "https://github.com/lingdaai/LingDaWork"),
-    ("CONTRIBUTING.md", "https://github.com/lingdaai/LingDaWork"),
+    ("pyproject.toml", "https://github.com/lingda-ai/LingDaWork"),
+    ("CONTRIBUTING.md", "https://github.com/lingda-ai/LingDaWork"),
 )
 
 
