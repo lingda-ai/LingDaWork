@@ -78,7 +78,26 @@ Gitee 为主仓，Release 手工发布：
 4. 校验和文件使用 basename，避免 `dist/` 前缀导致用户 `sha256sum -c` 失败。
 5. 用未登录浏览器检查 Release 附件下载。
 
-## 5. GitHub 镜像
+## 5. 容器镜像（GHCR）
+
+社区镜像由 `.github/workflows/publish-ghcr.yml` 构建，默认 `lite` 变体：
+
+- `ghcr.io/lingda-ai/lingdawork:0.1.0-lite`
+- `ghcr.io/lingda-ai/lingdawork:lite`
+- `ghcr.io/lingda-ai/lingdawork:latest`（等同当前 lite）
+- 国内镜像：`ghcr.nju.edu.cn/lingda-ai/lingdawork:latest`
+
+工作流包含一个 `smoke` job：拉取刚推送的镜像，执行 `lingdawork --version`，再用临时数据目录启动容器并轮询 `/api/health`。只有冒烟通过才算发布成功。
+
+`latest` 只跟随 `lite`，不会自动指向 `full`。需要远程桌面、Chromium、本地向量或 OCR 时，本地构建：
+
+```bash
+docker build -f deploy/docker/Dockerfile \
+  --build-arg LINGDAWORK_IMAGE_VARIANT=full \
+  -t lingdawork:full .
+```
+
+## 6. GitHub 镜像
 
 GitHub 仅作镜像：
 
@@ -87,7 +106,7 @@ GitHub 仅作镜像：
 - GitHub Release 可复用 Gitee 的制品，但必须重新上传并核对 SHA256。
 - 不在 GitHub 保存企业版代码、私有历史或客户交付物。
 
-## 6. 发布后检查
+## 7. 发布后检查
 
 - `pip install` 与 `uv sync` 两条安装路径。`0.1.0` 已在干净 venv 中从 wheel 安装，`lingdawork --version`、`init`、`run`、`/api/health` 均通过。
 - `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
@@ -95,7 +114,7 @@ GitHub 仅作镜像：
 - PyPI 项目页、版本页、文件校验和。
 - 记录下载量、Issue、安装失败反馈，作为下一版输入。
 
-## 7. 回滚
+## 8. 回滚
 
 - PyPI 不允许删除已上传文件，只能 yank 版本；必要时发布修复版。
 - Gitee Release 可删除附件或整个 Release，但不要复用同一版本号。
