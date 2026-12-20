@@ -160,7 +160,7 @@ LingDaWork 支持两个方向的 ACP 集成：
 **已完成**
 - [x] **资源共享池** — 构建技能 / 子智能体共享池，用户在创建专家时可直接取用，无需从零搭建。
 - [x] **专家共享** — 支持用户将自有专家共享给其他用户使用，沉淀优秀配置、避免重复造轮子。
-- [~] **PC 端客户端** — Windows / macOS / Linux 桌面壳源码已提供；0.1.0 暂未随 Release 提供安装包。
+- [x] **PC 端客户端** — 0.1.0 已提供 Windows / macOS / Linux 未签名安装包；代码签名与 macOS 公证待后续版本。
 - [~] **插件市场** — 插件安装与更新机制已具备；公共插件市场仍在规划中。
 
 **进行中**
@@ -215,7 +215,9 @@ uv sync
 uv run lingdawork --version
 ```
 
-**桌面客户端**：桌面壳源码位于 `desktop/`。0.1.0 暂未随 Release 提供官方 Windows/macOS/Linux 安装包，需要从源码构建；后续版本会补齐签名安装包。
+**桌面客户端**：0.1.0 已在 [GitHub Release](https://github.com/lingda-ai/LingDaWork/releases/tag/v0.1.0) 提供 macOS（arm64 / x64，dmg + zip）、Windows（arm64 / x64，exe）、Linux（arm64 / x64，deb / rpm）以及 6 个 portable zip。安装包**未签名、未公证**，macOS Gatekeeper 与 Windows SmartScreen 会拦截，需手动允许；校验值见 `SHA256SUMS-desktop.txt`。
+
+> Gitee 单个发行版附件上限为 100MB，桌面安装包超过该限制，因此桌面包只放在 GitHub；Gitee Release 提供 Python wheel/sdist 与校验文件。
 
 ### 2. 初始化
 

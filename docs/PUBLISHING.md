@@ -78,6 +78,8 @@ Gitee 为主仓，Release 手工发布：
 4. 校验和文件使用 basename，避免 `dist/` 前缀导致用户 `sha256sum -c` 失败。
 5. 用未登录浏览器检查 Release 附件下载。
 
+> Gitee 社区版单个附件上限 100MB、单仓库附件总量 1GB。桌面安装包单个体积超过 100MB，因此只发布到 GitHub Release；Gitee Release 只承载 Python 制品与校验文件，并在 Release 说明中链接 GitHub 桌面下载页。不要为了绕过限制把桌面包切成分片，除非同时提供合并脚本与校验步骤。
+
 ## 5. 容器镜像（GHCR）
 
 社区镜像由 `.github/workflows/publish-ghcr.yml` 构建，默认 `lite` 变体：

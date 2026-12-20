@@ -160,7 +160,7 @@ Here are our mid-to-long term plans:
 **Shipped**
 - [x] **Shared resource pool** — a central pool of skills and sub-agents that any user can drop into a new expert without rebuilding from scratch.
 - [x] **Expert sharing** — publish your experts to other users in the same deployment, so good configurations are reused instead of recreated.
-- [~] **PC client** — desktop shell source is available for Windows / macOS / Linux; the 0.1.0 Release does not yet ship installers.
+- [x] **PC client** — 0.1.0 ships unsigned Windows / macOS / Linux installers; code signing and macOS notarization are planned.
 - [~] **Plugin marketplace** — plugin install and update plumbing is in place; the public marketplace is still being planned.
 
 **In progress**
@@ -215,7 +215,9 @@ uv sync
 uv run lingdawork --version
 ```
 
-**Desktop app**: the desktop shell source lives in `desktop/`. The 0.1.0 Release does not yet ship official Windows/macOS/Linux installers; build it from source for now. Signed installers will follow in a later release.
+**Desktop app**: the [v0.1.0 GitHub Release](https://github.com/lingda-ai/LingDaWork/releases/tag/v0.1.0) ships macOS (arm64 / x64, dmg + zip), Windows (arm64 / x64, exe), Linux (arm64 / x64, deb / rpm), and six portable zips. The installers are **unsigned and not notarized**, so macOS Gatekeeper and Windows SmartScreen will block them until you allow them manually; verify downloads with `SHA256SUMS-desktop.txt`.
+
+> Gitee caps a single release attachment at 100MB, which is smaller than the desktop installers, so desktop packages live on GitHub only. The Gitee Release carries the Python wheel/sdist and checksums.
 
 ### 2. Initialize
 
