@@ -92,7 +92,11 @@ def check_manifest(label: str, repository: str, reference: str) -> tuple[str, st
         if status == 200 and body:
             return ("OK", label, f"{repository}:{reference}")
         if status == 0:
-            return ("FAIL", label, f"network error: {body.decode(errors='replace')}: {repository}:{reference}")
+            return (
+                "FAIL",
+                label,
+                f"network error: {body.decode(errors='replace')}: {repository}:{reference}",
+            )
         return ("FAIL", label, f"HTTP {status}: {repository}:{reference}")
     except Exception as error:  # noqa: BLE001 - report the network error, do not crash
         return ("FAIL", label, f"{error}: {repository}:{reference}")
@@ -112,7 +116,11 @@ def check_multiarch(label: str, repository: str, reference: str) -> tuple[str, s
         )
         if status != 200 or not body:
             if status == 0:
-                return ("FAIL", label, f"network error: {body.decode(errors='replace')}: {repository}:{reference}")
+                return (
+                    "FAIL",
+                    label,
+                    f"network error: {body.decode(errors='replace')}: {repository}:{reference}",
+                )
             return ("FAIL", label, f"HTTP {status}: {repository}:{reference}")
         data = json.loads(body)
         platforms: set[str] = set()
@@ -129,7 +137,11 @@ def check_multiarch(label: str, repository: str, reference: str) -> tuple[str, s
         expected = {"linux/amd64", "linux/arm64"}
         missing = expected - platforms
         if missing:
-            return ("FAIL", label, f"缺少 {', '.join(sorted(missing))}（当前 {', '.join(sorted(platforms)) or '单架构 manifest'}）")
+            return (
+                "FAIL",
+                label,
+                f"缺少 {', '.join(sorted(missing))}（当前 {', '.join(sorted(platforms)) or '单架构 manifest'}）",
+            )
         return ("OK", label, f"{', '.join(sorted(platforms))}；attestations={attestations}")
     except Exception as error:  # noqa: BLE001 - report the network error, do not crash
         return ("FAIL", label, f"{error}: {repository}:{reference}")
@@ -150,7 +162,9 @@ def check_pypi() -> tuple[str, str, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--strict", action="store_true", help="treat a missing PyPI project as FAIL")
+    parser.add_argument(
+        "--strict", action="store_true", help="treat a missing PyPI project as FAIL"
+    )
     args = parser.parse_args()
     current = version()
 
