@@ -83,6 +83,41 @@ def check_manifest(label: str, repository: str, reference: str) -> tuple[str, st
         return ("FAIL", label, f"{error}: {repository}:{reference}")
 
 
+def check_multiarch(label: str, repository: str, reference: str) -> tuple[str, str, str]:
+    """Require an OCI index that really carries linux/amd64 and linux/arm64.
+
+    buildx publishes SBOM and provenance as extra attestation manifests. Their
+    platform is unknown/unknown, so only count real os/architecture pairs.
+    """
+    try:
+        token = ghcr_token(repository)
+        status, body = get(
+            f"https://ghcr.io/v2/{repository}/manifests/{reference}",
+            {"Authorization": f"Bearer {token}", "Accept": MANIFEST_ACCEPT},
+        )
+        if status != 200 or not body:
+            return ("FAIL", label, f"HTTP {status}: {repository}:{reference}")
+        data = json.loads(body)
+        platforms: set[str] = set()
+        attestations = 0
+        for manifest in data.get("manifests", []):
+            platform = manifest.get("platform") or {}
+            os_name = platform.get("os")
+            arch = platform.get("architecture")
+            if os_name and arch and os_name != "unknown":
+                platforms.add(f"{os_name}/{arch}")
+            annotations = manifest.get("annotations") or {}
+            if annotations.get("vnd.docker.reference.type") == "attestation-manifest":
+                attestations += 1
+        expected = {"linux/amd64", "linux/arm64"}
+        missing = expected - platforms
+        if missing:
+            return ("FAIL", label, f"缺少 {', '.join(sorted(missing))}（当前 {', '.join(sorted(platforms)) or '单架构 manifest'}）")
+        return ("OK", label, f"{', '.join(sorted(platforms))}；attestations={attestations}")
+    except Exception as error:  # noqa: BLE001 - report the network error, do not crash
+        return ("FAIL", label, f"{error}: {repository}:{reference}")
+
+
 def check_pypi() -> tuple[str, str, str]:
     status, body = get(f"https://pypi.org/pypi/{PYPI_NAME}/json")
     if status == 404:
@@ -107,6 +142,8 @@ def main() -> int:
         check_manifest("容器 :" + current + "-full", f"{GHCR_OWNER}/{IMAGE}", current + "-full"),
         check_manifest("容器 :lite", f"{GHCR_OWNER}/{IMAGE}", "lite"),
         check_manifest("容器 :latest", f"{GHCR_OWNER}/{IMAGE}", "latest"),
+        check_multiarch("容器多架构 :lite", f"{GHCR_OWNER}/{IMAGE}", "lite"),
+        check_multiarch("容器多架构 :full", f"{GHCR_OWNER}/{IMAGE}", "full"),
         check_manifest("Helm OCI", CHART_REPO, current),
         check_pypi(),
     ]

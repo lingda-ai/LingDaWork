@@ -45,7 +45,7 @@ docker run -d \
   lingdawork:latest
 ```
 
-`0.1.0` 已发布标签：`:<version>`（如 `0.1.0`）、`:<version>-lite`、`:lite`、`:latest` 都是精简版；`:<version>-full` 和 `:full` 带远程桌面、Chromium、本地向量和 OCR。两种变体都在 CI 中做过冒烟。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。
+`0.1.0` 已发布标签：`:<version>`（如 `0.1.0`）、`:<version>-lite`、`:lite`、`:latest` 都是精简版；`:<version>-full` 和 `:full` 带远程桌面、Chromium、本地向量和 OCR。两种变体都是 `linux/amd64` + `linux/arm64` 多架构镜像，CI 对两种架构都做冒烟，并附带 SBOM 与构建来源证明。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。
 
 ### 国内镜像加速
 

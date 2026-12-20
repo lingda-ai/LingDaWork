@@ -45,7 +45,7 @@ docker run -d \
   lingdawork:latest
 ```
 
-Published tags for `0.1.0`: `:<version>` (for example `0.1.0`), `:<version>-lite`, `:lite`, and `:latest` are the lite image. `:<version>-full` and `:full` add the remote desktop, Chromium, local embeddings, and OCR. Both variants are smoke-tested in CI. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image.
+Published tags for `0.1.0`: `:<version>` (for example `0.1.0`), `:<version>-lite`, `:lite`, and `:latest` are the lite image. `:<version>-full` and `:full` add the remote desktop, Chromium, local embeddings, and OCR. Both variants are multi-arch (`linux/amd64` + `linux/arm64`) and smoke-tested on both architectures in CI; images carry SBOM and build provenance. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image.
 
 ### Faster downloads (China mirrors)
 

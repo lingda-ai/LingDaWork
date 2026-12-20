@@ -145,7 +145,7 @@ GitHub 仅作镜像：
 make release-verify-channels
 ```
 
-PyPI 未配置时会显示 `PENDING`；配置 Trusted Publisher 并发布后应变为 `OK`。需要把 PyPI 缺失当作失败时加 `--strict`。
+`release-verify-channels` 还会检查 `:lite` 与 `:full` 是否真的包含 `linux/amd64`、`linux/arm64` 及 attestation。PyPI 未配置时会显示 `PENDING`；配置 Trusted Publisher 并发布后应变为 `OK`。需要把 PyPI 缺失当作失败时加 `--strict`。
 
 - `pip install` 与 `uv sync` 两条安装路径。`0.1.0` 已在干净 venv 中从 wheel 安装，`lingdawork --version`、`init`、`run`、`/api/health` 均通过。
 - `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
