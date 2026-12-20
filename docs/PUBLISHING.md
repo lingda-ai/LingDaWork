@@ -89,7 +89,20 @@ Gitee 为主仓，Release 手工发布：
 - `ghcr.io/lingda-ai/lingdawork:0.1.0-full`、`:full`（远程桌面、Chromium、本地向量与 OCR，约 1.6 GB 压缩层）
 - 国内镜像：`ghcr.nju.edu.cn/lingda-ai/lingdawork:latest`
 
-工作流包含一个 `smoke` job：拉取刚推送的镜像，执行 `lingdawork --version`，再用临时数据目录启动容器并轮询 `/api/health`。只有冒烟通过才算发布成功。
+镜像是多架构 OCI index，同时包含 `linux/amd64` 与 `linux/arm64`。工作流用 QEMU 构建 arm64，`smoke` job 按 `linux/amd64`、`linux/arm64` 矩阵分别拉取，执行 `lingdawork --version`，再用临时数据目录启动容器并轮询 `/api/health`。只有两个架构都通过才算发布成功。
+
+构建会推送 SPDX SBOM 与 SLSA provenance attestation，并额外用 GitHub OIDC 生成构建来源证明。验证示例：
+
+```bash
+# 看多架构清单
+docker buildx imagetools inspect ghcr.io/lingda-ai/lingdawork:0.1.0
+
+# 验证 GitHub 构建来源（需要 gh CLI 登录）
+gh attestation verify oci://ghcr.io/lingda-ai/lingdawork:0.1.0 \
+  --repo lingda-ai/LingDaWork
+```
+
+Debian arm64 有时没有 `chromium` 包，`full` 镜像会回退到 Firefox 桌面；此时 Browser AI 不标记为已捆绑 Chromium，属预期行为。
 
 `latest` 只跟随 `lite`，不会自动指向 `full`。需要远程桌面、Chromium、本地向量或 OCR 时，直接拉 `:0.1.0-full` 或 `:full`；本地构建仍可用：
 

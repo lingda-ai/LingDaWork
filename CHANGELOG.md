@@ -16,7 +16,7 @@ LingDaWork 首个独立公开发布版本。此前的 `1.0.x` 版本号继承自
 - 公开发布审计改为按 SHA256 识别上游美术资产，替换后即可清零在树阻断项；`--strict-history` 用于干净公开分支的最终门禁。
 - 社区版与企业版双仓边界：社区核心保持 MIT，企业能力通过 `lingdawork.extensions` 入口注入；租户、SAML/SCIM、资源 ACL、License 与审计哈希链位于私有企业包。
 - Gitee 作为主仓，版本号从 `0.1.0` 起版。
-- GHCR 发布 `0.1.0-lite` / `lite` / `latest` 与 `0.1.0-full` / `full`，两种变体都通过启动和 `/api/health` 冒烟。
+- GHCR 发布 `0.1.0-lite` / `lite` / `latest` 与 `0.1.0-full` / `full`，两种变体都通过启动和 `/api/health` 冒烟；镜像为 `linux/amd64` + `linux/arm64` 多架构，附带 SBOM、SLSA provenance 与 GitHub 构建来源证明。
 - Helm Chart `0.1.0` 发布到 `oci://ghcr.io/lingda-ai/lingdawork/charts/lingdawork`。
 - `make release-verify-channels` 逐项核验 Gitee、GitHub、GHCR、Helm 与 PyPI。
 - GitHub Release 附 6 平台桌面安装包与便携包：macOS arm64/x64、Windows arm64/x64、Linux arm64/x64；均未签名，校验和见 `SHA256SUMS-desktop.txt`。

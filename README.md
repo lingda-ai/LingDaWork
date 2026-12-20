@@ -254,7 +254,7 @@ docker run -d --name lingdawork \
   ghcr.io/lingda-ai/lingdawork:0.1.0-lite
 ```
 
-The `-lite` image is smoke-tested in CI and keeps the footprint small. It does **not** bundle the remote desktop, Chromium browser, local embeddings or OCR models. Use the published `ghcr.io/lingda-ai/lingdawork:0.1.0-full` (or `:full`) when you need those, or build the `full` variant locally with `--build-arg LINGDAWORK_IMAGE_VARIANT=full`.
+The published image is a multi-arch OCI index (`linux/amd64` and `linux/arm64`). CI smoke-tests both architectures, and the build publishes an SBOM plus GitHub build provenance. The `-lite` image keeps the footprint small. It does **not** bundle the remote desktop, Chromium browser, local embeddings or OCR models. Use the published `ghcr.io/lingda-ai/lingdawork:0.1.0-full` (or `:full`) when you need those, or build the `full` variant locally with `--build-arg LINGDAWORK_IMAGE_VARIANT=full`.
 
 ```bash
 # Or build and start from source
