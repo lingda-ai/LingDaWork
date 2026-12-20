@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # LingDaWork 安装脚本 (macOS / Linux)
-# 用法: bash scripts/install.sh              # 从 PyPI 安装（默认）
+# 用法: bash scripts/install.sh              # 从 GitHub Release 安装（默认）
+#   或: bash scripts/install.sh --from-pypi    # 从 PyPI 安装（发布后可用）
 #   或: bash scripts/install.sh --from-source  # 从本地源码安装
 #   或: curl -fsSL <url>/install.sh | bash   # 远程安装
 #
@@ -35,8 +36,12 @@ fi
 
 VERSION=""
 FROM_SOURCE=false
+FROM_RELEASE=true
 EXTRAS=""
 PYPI_MIRROR=""
+LINGDAWORK_RELEASE_VERSION="${LINGDAWORK_RELEASE_VERSION:-0.1.0}"
+LINGDAWORK_RELEASE_REPO="${LINGDAWORK_RELEASE_REPO:-https://github.com/lingda-ai/LingDaWork}"
+LINGDAWORK_RELEASE_API="${LINGDAWORK_RELEASE_API:-https://api.github.com/repos/lingda-ai/LingDaWork/releases/latest}"
 
 # ── 颜色 ─────────────────────────────────────────────────────────────────────
 if [ -t 1 ]; then
@@ -61,6 +66,7 @@ while [[ $# -gt 0 ]]; do
             VERSION="$2"; shift 2 ;;
         --from-source)
             FROM_SOURCE=true
+            FROM_RELEASE=false
             if [[ $# -ge 2 && "$2" != --* ]]; then
                 SOURCE_DIR="$(cd "$2" && pwd)" || die "Directory not found: $2"
                 shift
@@ -68,6 +74,12 @@ while [[ $# -gt 0 ]]; do
             shift ;;
         --from-pypi|--pypi)
             FROM_SOURCE=false
+            FROM_RELEASE=false
+            SOURCE_DIR=""
+            shift ;;
+        --from-release)
+            FROM_SOURCE=false
+            FROM_RELEASE=true
             SOURCE_DIR=""
             shift ;;
         --extras)
@@ -81,9 +93,10 @@ LingDaWork installer (macOS / Linux)
 Usage: bash install.sh [OPTIONS]
 
 Options:
-  --version <VER>       Install a specific version (e.g. 0.1.0) [PyPI only]
+  --version <VER>       Install a specific version (e.g. 0.1.0)
   --from-source [DIR]   Install from source; clones the git repo if DIR is omitted
-  --from-pypi           Install from PyPI (default)
+  --from-release        Install the GitHub Release wheel (default)
+  --from-pypi           Install from PyPI (once published)
   --extras <EXTRAS>     Extra optional components (e.g. desktop, browser)
   --mirror <URL>        Use a specific PyPI mirror (e.g. https://mirrors.aliyun.com/pypi/simple)
   -h, --help            Show this help
@@ -651,6 +664,32 @@ _clone_source_workspace() {
     git clone --depth 1 "$LINGDAWORK_REPO" "$workdir/orca"
 }
 
+
+_resolve_release_wheel() {
+    local repo="${LINGDAWORK_RELEASE_REPO}"
+    local api="${LINGDAWORK_RELEASE_API}"
+    local json="" tag="" url=""
+    if [ -n "$VERSION" ]; then
+        printf '%s/releases/download/v%s/lingdawork-%s-py3-none-any.whl' "$repo" "$VERSION" "$VERSION"
+        return 0
+    fi
+    if command -v curl >/dev/null 2>&1; then
+        json="$(curl -fsSL --max-time 20 "$api" 2>/dev/null || true)"
+        url="$(printf '%s' "$json" | grep -o 'https://[^"]*/lingdawork-[^"]*\.whl' | head -1)"
+        tag="$(printf '%s' "$json" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\{0,1\}\([^"]*\)".*/\1/p' | head -1)"
+    fi
+    if [ -n "$url" ]; then
+        printf '%s' "$url"
+        return 0
+    fi
+    if [ -n "$tag" ]; then
+        printf '%s/releases/download/v%s/lingdawork-%s-py3-none-any.whl' "$repo" "$tag" "$tag"
+        return 0
+    fi
+    # Offline/API-rate-limited fallback: the version this script shipped with.
+    printf '%s/releases/download/v%s/lingdawork-%s-py3-none-any.whl' "$repo" "$LINGDAWORK_RELEASE_VERSION" "$LINGDAWORK_RELEASE_VERSION"
+}
+
 if [ "$FROM_SOURCE" = true ]; then
     if [ -n "$SOURCE_DIR" ]; then
         info "Installing from local source: $SOURCE_DIR"
@@ -664,6 +703,14 @@ if [ "$FROM_SOURCE" = true ]; then
         prepare_console "$REPO_DIR"
         uv pip install "${REPO_DIR}${EXTRAS_SUFFIX}" --python "$LINGDAWORK_VENV/bin/python"
     fi
+elif [ "$FROM_RELEASE" = true ]; then
+    WHEEL_URL="$(_resolve_release_wheel)"
+    [ -n "$WHEEL_URL" ] || die "Cannot resolve a release wheel URL"
+    # PEP 508 direct reference keeps extras attached to the package name.
+    PACKAGE="lingdawork${EXTRAS_SUFFIX} @ ${WHEEL_URL}"
+    info "Installing ${PACKAGE} from GitHub Release..."
+    _uv_pip_install_with_mirror_fallback "$PACKAGE" \
+        || die "Install from GitHub Release failed (check network or use --from-source)"
 else
     # PEP 508: extras 必须在包名与版本说明符之间（lingdawork[browser]==x.y.z），
     # 不能拼在版本号后面（lingdawork==x.y.z[browser] 是非法需求串，uv/pip 解析报错）。

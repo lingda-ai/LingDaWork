@@ -333,7 +333,7 @@ Any Docker / Python 3.12 host works: use `deploy/docker/docker-compose.yml`, or 
 | Remote one-liner | Windows | `irm …/lingdawork/install.ps1 \| iex` or `install.bat` |
 | Local script | macOS / Linux | `bash scripts/install.sh` |
 | Local script | Windows | `scripts\install.bat` or `install.ps1` |
-| PyPI | Any | `pip install lingdawork` (optional extras such as `local-embedding`) |
+| PyPI (pending) | Any | Install the wheel from the GitHub Release for now; after publication, `pip install lingdawork` (optional extras such as `local-embedding`) |
 | Docker | Any | `deploy/docker/docker-compose.yml`; China mirror: `deploy/docker/docker-compose.cn.yml` |
 
 All install scripts provision an isolated environment at `~/.lingdawork/venv` and a `~/.lingdawork/bin/lingdawork` wrapper — they do not touch system Python.

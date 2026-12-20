@@ -25,11 +25,14 @@
 ### 常用选项
 
 ```bash
-# 从 PyPI 安装最新版（默认）
+# 从 GitHub Release 安装最新版（默认）
 bash scripts/install.sh
 
 # 指定版本
 bash scripts/install.sh --version 0.1.0
+
+# PyPI 发布后，显式从 PyPI 安装
+bash scripts/install.sh --from-pypi
 
 # 安装可选附加组件（下载 Playwright Chromium）
 bash scripts/install.sh --extras browser
@@ -42,7 +45,7 @@ bash scripts/install.sh --from-source /path/to/lingdawork
 bash scripts/install.sh --mirror https://mirrors.cloud.tencent.com/pypi/simple
 ```
 
-Windows PowerShell 等价参数：`-Version`、`-FromSource`、`-SourceDir`、`-Extras`。
+Windows PowerShell 等价参数：`-Version`、`-FromRelease`、`-FromPypi`、`-FromSource`、`-SourceDir`、`-Extras`。
 
 ### 环境变量
 
@@ -51,7 +54,12 @@ Windows PowerShell 等价参数：`-Version`、`-FromSource`、`-SourceDir`、`-
 | `LINGDAWORK_HOME` | 安装根目录，默认 `~/.lingdawork` |
 | `LINGDAWORK_REPO` | `--from-source` 无本地目录时的 git 克隆地址 |
 | `LINGDAWORK_PYPI_MIRROR` | PyPI 镜像（与 `--mirror` 等效） |
+| `LINGDAWORK_RELEASE_VERSION` | Release 回退版本，默认脚本内置的 `0.1.0` |
+| `LINGDAWORK_RELEASE_REPO` | Release 仓库地址，默认 `https://github.com/lingda-ai/LingDaWork` |
+| `LINGDAWORK_RELEASE_API` | GitHub latest-release API，默认官方 API |
 | `PLAYWRIGHT_DOWNLOAD_HOST` | Playwright 浏览器下载镜像（仅 `--extras browser`） |
+
+默认从 GitHub Release 下载 wheel；PyPI 尚未发布，`--from-pypi` 会在 `lingdawork` 上架后可用。
 
 默认不下载 Playwright Chromium。需要远程浏览器自动化时加 `--extras browser`，或安装后在控制台 / `python -m playwright install chromium` 按需安装。若系统已有 Chrome / Chromium，即使加了 `--extras browser` 也会跳过下载。
 

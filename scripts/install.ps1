@@ -1,6 +1,6 @@
 # LingDaWork Installer for Windows (PowerShell)
 # Usage: irm <url>/install.ps1 | iex
-#    or: .\install.ps1 [-Version X.Y.Z] [-FromSource] [-SourceDir DIR] [-Extras "browser"]
+#    or: .\install.ps1 [-Version X.Y.Z] [-FromPypi] [-FromSource] [-SourceDir DIR] [-Extras "browser"]
 #
 # Installs LingDaWork into ~/.lingdawork with a uv-managed Python environment.
 
@@ -8,6 +8,8 @@
 param(
     [string]$Version   = "",
     [switch]$FromSource,
+    [switch]$FromPypi,
+    [switch]$FromRelease,
     [string]$SourceDir = "",
     [string]$Extras    = "",
     [string]$UvPath    = "",
@@ -21,6 +23,9 @@ $LingDaWorkVenv     = Join-Path $LingDaWorkHome "venv"
 $LingDaWorkBin      = Join-Path $LingDaWorkHome "bin"
 $PythonVersion = "3.12"
 $LingDaWorkRepo     = if ($env:LINGDAWORK_REPO) { $env:LINGDAWORK_REPO } else { "https://github.com/lingda-ai/LingDaWork.git" }
+$ReleaseRepo        = if ($env:LINGDAWORK_RELEASE_REPO) { $env:LINGDAWORK_RELEASE_REPO } else { "https://github.com/lingda-ai/LingDaWork" }
+$ReleaseApi         = if ($env:LINGDAWORK_RELEASE_API) { $env:LINGDAWORK_RELEASE_API } else { "https://api.github.com/repos/lingda-ai/LingDaWork/releases/latest" }
+$ReleaseFallback    = if ($env:LINGDAWORK_RELEASE_VERSION) { $env:LINGDAWORK_RELEASE_VERSION } else { "0.1.0" }
 
 function Write-Info { param([string]$Message) Write-Host "[lingdawork] " -ForegroundColor Green  -NoNewline; Write-Host $Message }
 function Write-Warn { param([string]$Message) Write-Host "[lingdawork] " -ForegroundColor Yellow -NoNewline; Write-Host $Message }
@@ -34,6 +39,8 @@ Usage: .\install.ps1 [OPTIONS]
 
 Options:
   -Version <VER>        Install a specific version (e.g. 0.1.0)
+  -FromRelease          Install the GitHub Release wheel (default)
+  -FromPypi             Install from PyPI (once published)
   -FromSource           Install from source (requires git, or use -SourceDir)
   -SourceDir <DIR>      Local source directory (used with -FromSource)
   -Extras <EXTRAS>      Extra optional components (e.g. desktop, browser)
@@ -47,6 +54,9 @@ exists, that download is skipped even with -Extras browser.
 Environment:
   LINGDAWORK_HOME            Installation directory (default: ~/.lingdawork)
   LINGDAWORK_REPO            Git clone URL for -FromSource without -SourceDir
+  LINGDAWORK_RELEASE_VERSION Fallback release version (default: 0.1.0)
+  LINGDAWORK_RELEASE_REPO    Release repo URL (default: https://github.com/lingda-ai/LingDaWork)
+  LINGDAWORK_RELEASE_API     GitHub latest-release API URL
 "@
     exit 0
 }
@@ -214,6 +224,26 @@ function Prepare-Console {
 
 $VenvLingDaWork = Join-Path $LingDaWorkVenv "Scripts\lingdawork.exe"
 
+
+function Resolve-ReleaseWheel {
+    param([string]$Version)
+    if ($Version) {
+        return "$ReleaseRepo/releases/download/v$Version/lingdawork-$Version-py3-none-any.whl"
+    }
+    try {
+        $release = Invoke-RestMethod -Uri $ReleaseApi -Headers @{ "User-Agent" = "lingdawork-installer" } -TimeoutSec 20
+        $asset = $release.assets | Where-Object { $_.name -like "lingdawork-*.whl" } | Select-Object -First 1
+        if ($asset -and $asset.browser_download_url) { return $asset.browser_download_url }
+        if ($release.tag_name) {
+            $tag = $release.tag_name.TrimStart("v")
+            return "$ReleaseRepo/releases/download/v$tag/lingdawork-$tag-py3-none-any.whl"
+        }
+    } catch {
+        Write-Warn "Could not query the latest GitHub Release; falling back to $ReleaseFallback"
+    }
+    return "$ReleaseRepo/releases/download/v$ReleaseFallback/lingdawork-$ReleaseFallback-py3-none-any.whl"
+}
+
 if ($FromSource) {
     if ($SourceDir) {
         $SourceDir = (Resolve-Path $SourceDir).Path
@@ -233,7 +263,7 @@ if ($FromSource) {
             if (Test-Path $cloneDir) { Remove-Item $cloneDir -Recurse -Force -ErrorAction SilentlyContinue }
         }
     }
-} else {
+} elseif ($FromPypi) {
     # PEP 508: extras must sit between name and version specifier
     # (lingdawork[browser]==x.y.z); lingdawork==x.y.z[browser] is an invalid requirement.
     $package = if ($Version) { "lingdawork${ExtrasSuffix}==$Version" } else { "lingdawork${ExtrasSuffix}" }
@@ -241,6 +271,12 @@ if ($FromSource) {
     $installArgs = @("--python", $VenvPython, "--quiet")
     if ($Version -match '(dev|a|b|rc)') { $installArgs += "--prerelease=explicit" }
     uv pip install "${package}" @installArgs
+} else {
+    $wheel = Resolve-ReleaseWheel -Version $Version
+    # PEP 508 direct reference keeps extras attached to the package name.
+    $package = "lingdawork${ExtrasSuffix} @ $wheel"
+    Write-Info "Installing ${package} from GitHub Release..."
+    uv pip install "${package}" --python $VenvPython --quiet
 }
 
 Pin-McpCompat

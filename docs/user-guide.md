@@ -467,7 +467,7 @@ LingDaWork 支持两个方向的 ACP 集成：
 ```
 
 **Q：如何升级？**
-- `lingdawork update`（若通过一键安装）；或从 PyPI / 源码重新安装后重启服务。
+- `lingdawork update`（若通过一键安装）；或从 GitHub Release / 源码重新安装后重启服务。
 
 **Q：如何加入客户企业微信服务群？**
 - 请扫描下方二维码加入：

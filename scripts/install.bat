@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 
 REM LingDaWork Installer for Windows (cmd.exe)
-REM Usage: install.bat [-Version X.Y.Z] [-FromSource] [-SourceDir DIR] [-Extras browser] [-Help]
+REM Usage: install.bat [-Version X.Y.Z] [-FromRelease] [-FromPypi] [-FromSource] [-SourceDir DIR] [-Extras browser] [-Help]
 
 if defined LINGDAWORK_HOME (set "LINGDAWORK_HOME=%LINGDAWORK_HOME%") else (set "LINGDAWORK_HOME=%USERPROFILE%\.lingdawork")
 set "LINGDAWORK_VENV=%LINGDAWORK_HOME%\venv"
@@ -12,6 +12,7 @@ if defined LINGDAWORK_REPO (set "LINGDAWORK_REPO=%LINGDAWORK_REPO%") else (set "
 
 set "ARG_VERSION="
 set "ARG_FROM_SOURCE=0"
+set "ARG_FROM_PYPI=0"
 set "ARG_SOURCE_DIR="
 set "ARG_EXTRAS="
 set "ARG_UV_PATH="
@@ -21,6 +22,7 @@ set "CONSOLE_AVAILABLE=0"
 if "%~1"=="" goto :done_args
 if /i "%~1"=="-Version"    (set "ARG_VERSION=%~2" & shift & shift & goto :parse_args)
 if /i "%~1"=="-FromSource" (set "ARG_FROM_SOURCE=1" & shift & goto :parse_args)
+if /i "%~1"=="-FromPypi"   (set "ARG_FROM_PYPI=1" & shift & goto :parse_args)
 if /i "%~1"=="-SourceDir"  (set "ARG_SOURCE_DIR=%~2" & shift & shift & goto :parse_args)
 if /i "%~1"=="-Extras"     (set "ARG_EXTRAS=%~2" & shift & shift & goto :parse_args)
 if /i "%~1"=="-UvPath"     (set "ARG_UV_PATH=%~2" & shift & shift & goto :parse_args)
@@ -33,6 +35,8 @@ echo LingDaWork Installer for Windows
 echo.
 echo Usage: install.bat [OPTIONS]
 echo   -Version ^<VER^>     Install specific version
+echo   -FromRelease       Install from GitHub Release (default)
+echo   -FromPypi          Install from PyPI (once published)
 echo   -FromSource        Install from source
 echo   -SourceDir ^<DIR^>   Local source directory
 echo   -Extras ^<EXTRAS^>  Extra components (e.g. desktop, browser)
@@ -68,7 +72,18 @@ if defined ARG_EXTRAS set "EXTRAS_SUFFIX=[browser,%ARG_EXTRAS%]"
 set "VENV_LINGDAWORK=%LINGDAWORK_VENV%\Scripts\lingdawork.exe"
 
 if "%ARG_FROM_SOURCE%"=="1" goto :install_from_source
-goto :install_from_pypi
+if "%ARG_FROM_PYPI%"=="1" goto :install_from_pypi
+REM The batch file keeps a pinned fallback; use install.ps1 for latest-release
+REM discovery via the GitHub API.
+set "_RELEASE_VERSION=0.1.0"
+if defined LINGDAWORK_RELEASE_VERSION set "_RELEASE_VERSION=%LINGDAWORK_RELEASE_VERSION%"
+if defined ARG_VERSION set "_RELEASE_VERSION=%ARG_VERSION%"
+set "_WHEEL=https://github.com/lingda-ai/LingDaWork/releases/download/v%_RELEASE_VERSION%/lingdawork-%_RELEASE_VERSION%-py3-none-any.whl"
+set "_PACKAGE=lingdawork%EXTRAS_SUFFIX% @ %_WHEEL%"
+echo [lingdawork] Installing %_PACKAGE% from GitHub Release...
+uv pip install "%_PACKAGE%" --python "%VENV_PYTHON%"
+if errorlevel 1 (echo [lingdawork] ERROR: install failed & exit /b 1)
+goto :install_verify
 
 :install_from_source
 if defined ARG_SOURCE_DIR goto :install_from_local

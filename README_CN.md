@@ -331,7 +331,7 @@ docker run -d \
 | 远程一键安装 | Windows | `irm …/lingdawork/install.ps1 \| iex` 或 `install.bat` |
 | 本地脚本 | macOS / Linux | `bash scripts/install.sh` |
 | 本地脚本 | Windows | `scripts\install.bat` 或 `install.ps1` |
-| PyPI | 全平台 | `pip install lingdawork`（可选 extras 如 `local-embedding`） |
+| PyPI（待发布） | 全平台 | 当前从 GitHub Release 下载 wheel 安装；发布后使用 `pip install lingdawork`（可选 extras 如 `local-embedding`） |
 | Docker | 全平台 | `deploy/docker/docker-compose.yml`；国内镜像 `deploy/docker/docker-compose.cn.yml` |
 
 所有安装脚本均在 `~/.lingdawork/venv` 创建隔离环境，并通过 `~/.lingdawork/bin/lingdawork` 包装 CLI，不会影响系统 Python。
