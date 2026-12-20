@@ -18,11 +18,11 @@ The names "Octop", "Octop Harness", "Octop Memory", "Octop Gateway" and
 "Octop Browser" remain the property of their respective authors and are
 used here only to identify those upstream components.
 
-Brand assets inherited from the upstream repository — including the
-octopus mascot artwork (dashboard/public/*mascot*, docs/assets/*banner*),
-the Octop logo SVGs, screenshots and the OctopBot channel icon — are NOT
-covered by the modification copyright above and must be replaced with
-original LingDaWork artwork before any public release.
+Brand assets inherited from the upstream repository — including mascot
+artwork, Octop logo SVGs, screenshots and the OctopBot channel icon — are
+NOT covered by the modification copyright above. This public release
+replaces them with original LingDaWork artwork; upstream names and marks
+remain the property of their respective authors.
 
 Third-party service endpoints referenced by the code (for example the
 OctopBot channel at octop.cloud.tencent.com, the upstream plugin/expert
