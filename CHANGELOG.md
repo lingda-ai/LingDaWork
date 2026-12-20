@@ -9,6 +9,7 @@
 ### 新增
 - 新增可选的 Prometheus 文本指标端点 `GET /api/metrics`：设置 `LINGDAWORK_METRICS_TOKEN` 后启用，使用 Bearer 令牌鉴权；未设置时端点返回 404。指标仅包含低基数进程计数，不暴露用户、Agent 或租户标识。
 - Compose 与 Helm 增加指标令牌配置入口；Helm 通过 `metrics.enabled` 和 `metrics.existingSecret` 从 Secret 注入，不在 values 中保存令牌。
+- 桌面构建支持条件签名：配置 macOS Developer ID / Apple 公证凭据或 Windows 代码签名证书后自动签名并校验；未配置时保持原有的未签名构建。
 
 ### 修复
 - 公开发行渠道核验遇到 TLS 握手超时或 DNS 失败时按渠道 FAIL 报告，并自动重试，不再整脚本崩溃。

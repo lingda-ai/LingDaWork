@@ -139,6 +139,24 @@ GitHub 仅作镜像：
 - 不在 GitHub 保存企业版代码、私有历史或客户交付物。
 - 桌面安装包由 `.github/workflows/lingdawork-desktop.yml` 构建，`0.1.0` 已附上 macOS（arm64/x64）、Windows（arm64/x64）、Linux（arm64/x64）的 dmg/zip、exe、deb/rpm 与 6 个便携 zip。安装包未签名、未公证；COS 镜像未配置时该步骤失败不影响 GitHub Release 附件。
 
+### 桌面签名与公证
+
+工作流已支持条件签名：没有证书时保持未签名；配置 GitHub Secrets 后自动签名并校验。
+
+| Secret | 平台 | 用途 |
+|---|---|---|
+| `MAC_CSC_LINK` | macOS | Developer ID Application 证书（.p12 的 base64） |
+| `MAC_CSC_KEY_PASSWORD` | macOS | .p12 密码 |
+| `APPLE_ID` | macOS | Apple Developer 账号邮箱，用于公证 |
+| `APPLE_APP_SPECIFIC_PASSWORD` | macOS | Apple ID 的 App 专用密码，不是账号密码 |
+| `APPLE_TEAM_ID` | macOS | Apple Developer Team ID |
+| `WIN_CSC_LINK` | Windows | 代码签名证书（.pfx 的 base64） |
+| `WIN_CSC_KEY_PASSWORD` | Windows | .pfx 密码 |
+
+macOS 同时配置证书和三项 Apple 凭据后，electron-builder 会启用 hardened runtime、签名并公证；工作流用 `codesign --verify`、`xcrun stapler validate` 和 `spctl` 校验。只配置证书、不配置 Apple 凭据时只签名不公证，Gatekeeper 仍可能提示。Windows 配置证书后使用 Authenticode 签名，工作流用 `Get-AuthenticodeSignature` 检查 `Valid`。
+
+Secrets 配置在 GitHub 仓库 `lingda-ai/LingDaWork` 的 Actions secrets 中。`0.1.0` 已按未签名制品发布，不要覆盖已发布资产；签名包应随下一个补丁版本发布，并同步更新 `SHA256SUMS-desktop.txt`。
+
 ## 8. 发布后检查
 
 先跑渠道核验，逐项确认 Gitee、GitHub、GHCR、Helm 与 PyPI：

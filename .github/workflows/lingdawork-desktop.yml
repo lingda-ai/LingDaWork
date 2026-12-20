@@ -144,9 +144,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     # Matrix runners are native for each plat; pin host detection so x64 Git Bash
     # on windows-11-arm does not mis-classify the job as windows-amd64 cross-build.
-    # Installers are unsigned and not notarized.
+    # Installers stay unsigned unless the signing secrets below are configured.
     env:
       GREEN_HOST_PLAT: ${{ matrix.plat }}
+      MAC_SIGNING: ${{ startsWith(matrix.plat, 'darwin-') && secrets.MAC_CSC_LINK != '' && 'true' || 'false' }}
+      MAC_NOTARIZING: ${{ startsWith(matrix.plat, 'darwin-') && secrets.APPLE_ID != '' && secrets.APPLE_APP_SPECIFIC_PASSWORD != '' && secrets.APPLE_TEAM_ID != '' && 'true' || 'false' }}
+      WIN_SIGNING: ${{ startsWith(matrix.plat, 'windows-') && secrets.WIN_CSC_LINK != '' && 'true' || 'false' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.select-platforms.outputs.matrix) }}
@@ -308,15 +311,15 @@ jobs:
         working-directory: desktop/src
         env:
           LINGDAWORK_PLATFORM: ${{ matrix.plat }}
-          # Empty, not omitted: a CSC_LINK in the runner environment overrides
-          # mac.identity: null and electron-builder tries to sign.
-          CSC_LINK: ""
-          CSC_KEY_PASSWORD: ""
-          WIN_CSC_LINK: ""
-          WIN_CSC_KEY_PASSWORD: ""
-          APPLE_ID: ""
-          APPLE_APP_SPECIFIC_PASSWORD: ""
-          APPLE_TEAM_ID: ""
+          # Empty when the repository has no certificates. With secrets set,
+          # electron-builder signs and (macOS) notarizes using these values.
+          CSC_LINK: ${{ startsWith(matrix.plat, 'darwin-') && secrets.MAC_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ startsWith(matrix.plat, 'darwin-') && secrets.MAC_CSC_KEY_PASSWORD || '' }}
+          WIN_CSC_LINK: ${{ startsWith(matrix.plat, 'windows-') && secrets.WIN_CSC_LINK || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ startsWith(matrix.plat, 'windows-') && secrets.WIN_CSC_KEY_PASSWORD || '' }}
+          APPLE_ID: ${{ startsWith(matrix.plat, 'darwin-') && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ startsWith(matrix.plat, 'darwin-') && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ startsWith(matrix.plat, 'darwin-') && secrets.APPLE_TEAM_ID || '' }}
         run: |
           set -euo pipefail
           pnpm run build
@@ -328,6 +331,31 @@ jobs:
           esac
           if [[ "${{ matrix.arch }}" == amd64 ]]; then arch=--x64; else arch=--arm64; fi
           pnpm exec electron-builder --config electron-builder.config.ts "$target" "$arch" --publish never
+
+      - name: Verify macOS signature
+        if: env.MAC_SIGNING == 'true'
+        working-directory: desktop/src
+        run: |
+          set -euo pipefail
+          app="$(find release -maxdepth 2 -name 'LingDaWork.app' -type d | head -1)"
+          test -n "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          if [[ "${MAC_NOTARIZING}" == "true" ]]; then
+            xcrun stapler validate "$app"
+            spctl -a -vv "$app"
+          fi
+
+      - name: Verify Windows signature
+        if: env.WIN_SIGNING == 'true'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path desktop/src/release -Filter *.exe | Select-Object -First 1
+          if (-not $exe) { throw "No Windows installer found under desktop/src/release" }
+          $signature = Get-AuthenticodeSignature -FilePath $exe.FullName
+          if ($signature.Status -ne "Valid") {
+            throw "Invalid Authenticode signature on $($exe.Name): $($signature.Status)"
+          }
+          Write-Host "Signed: $($exe.Name) -> $($signature.SignerCertificate.Subject)"
 
       # archive:false preserves each installer; different formats must be uploaded
       # separately (one file per artifact), not wrapped in an extra Actions zip.

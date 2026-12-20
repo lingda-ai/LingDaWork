@@ -161,7 +161,7 @@ Here are our mid-to-long term plans:
 **Shipped**
 - [x] **Shared resource pool** — a central pool of skills and sub-agents that any user can drop into a new expert without rebuilding from scratch.
 - [x] **Expert sharing** — publish your experts to other users in the same deployment, so good configurations are reused instead of recreated.
-- [x] **PC client** — 0.1.0 ships unsigned Windows / macOS / Linux installers; code signing and macOS notarization are planned.
+- [x] **PC client** — 0.1.0 ships unsigned Windows / macOS / Linux installers; the build workflow supports code signing and macOS notarization when certificates are configured.
 - [~] **Plugin marketplace** — plugin install and update plumbing is in place; the public marketplace is still being planned.
 
 **In progress**

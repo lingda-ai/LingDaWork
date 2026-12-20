@@ -23,6 +23,17 @@ const artifactName = process.env.LINGDAWORK_PLATFORM
   : `LingDaWork-desktop-\${os}-\${arch}-\${version}.\${ext}`;
 const productName = "LingDaWork";
 
+// Signing is opt-in: CI passes empty values when the repository has no
+// certificates, so local and PR builds stay unsigned. With a certificate,
+// electron-builder discovers the identity from CSC_LINK; omitting
+// `identity: null` is what lets it sign.
+const macSigning = Boolean(process.env.CSC_LINK || process.env.CSC_NAME);
+const macNotarizing = Boolean(
+  process.env.APPLE_ID &&
+    process.env.APPLE_APP_SPECIFIC_PASSWORD &&
+    process.env.APPLE_TEAM_ID,
+);
+
 export default {
   extraMetadata: { version: electronVersion },
   artifactName,
@@ -49,12 +60,13 @@ export default {
     category: "public.app-category.productivity",
     // A full-bleed tile draws about 24% larger than other Dock and Launchpad icons.
     icon: "resources/icon.icns",
-    // Releases are unsigned and not notarized. identity: null is required:
-    // electron-builder otherwise takes the empty-password signing path and
-    // aborts mid mac pipeline.
-    identity: null,
-    hardenedRuntime: false,
+    // Unsigned builds must set identity: null or electron-builder takes the
+    // empty-password signing path and aborts mid mac pipeline. Signed builds
+    // use undefined so electron-builder can discover the Developer ID identity.
+    identity: macSigning ? undefined : null,
+    hardenedRuntime: macSigning,
     gatekeeperAssess: false,
+    notarize: macNotarizing,
     // Usage strings for microphone, speech recognition, screen capture, and the
     // local network. Accessibility has no Info.plist key.
     extendInfo: macPrivacyExtendInfo(),

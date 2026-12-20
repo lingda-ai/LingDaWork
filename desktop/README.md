@@ -260,8 +260,10 @@ NSIS EXE, and for Linux deb and rpm. A deb install also places a desktop
 launcher for the account that ran `apt` (see
 `desktop/docs/DESKTOP_ARCHITECTURE.zh.md` §7.2). Installer files are named
 `LingDaWork-desktop-<plat>-<version>.<ext>`. The portable manifest records the
-original Python version and the bundled zip's SHA-256. Installers are
-unsigned and not notarized.
+original Python version and the bundled zip's SHA-256. Installers are unsigned
+unless the macOS or Windows signing secrets are configured; when a macOS
+certificate and Apple credentials are present, the workflow also notarizes and
+verifies the app.
 
 A `v*` tag triggers building all six platform/architecture variants and attaches
 both portable and desktop assets to the same GitHub Release. For a trial build
