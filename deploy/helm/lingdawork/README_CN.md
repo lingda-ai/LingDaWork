@@ -46,6 +46,7 @@ helm upgrade --install lingdawork oci://ghcr.io/lingda-ai/lingdawork/charts/ling
 | `postgresql.enabled` | 可选 | 默认 true，由 chart 部署 pgvector。托管库设为 false，并填写 `database.host` |
 | `shm.enabled` | 完整版镜像时打开 | 精简版保持 false。虚拟桌面、本地向量、OCR 需要 `<版本>-full`，并打开这项 |
 | `metrics.enabled` | 可选 | 设为 true，并把 `metrics.existingSecret` 指向包含 `token` 键的 Secret，即可用 `Authorization: Bearer <token>` 抓取 `GET /api/metrics` |
+| `metrics.serviceMonitor.enabled` | 可选 | 需要 Prometheus Operator CRD；创建 ServiceMonitor，复用同一个 Secret 抓取 `/api/metrics` |
 
 管理员口令至少 8 位，同时包含字母和数字，并且不要用常见弱密码。不合格时不会创建管理员，每个 Pod 各自进入设置向导。初始化完成后，再改 `lingdawork-admin` 不会改掉已经建好的控制台密码；再改 `lingdawork-pg` 也不会改掉数据卷里已经建好的数据库账号。数据库账号要先在库里 `ALTER USER`，再更新 Secret。控制台密码在登录后自行修改。
 

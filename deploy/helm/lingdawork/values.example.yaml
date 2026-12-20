@@ -52,6 +52,13 @@ metrics:
   enabled: false
   existingSecret: ""
   tokenKey: token
+  # Optional Prometheus Operator ServiceMonitor. Requires the CRD and
+  # metrics.enabled=true; the bearer token is read from the same Secret.
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    scrapeTimeout: 10s
+    labels: {}
 
 service:
   port: 8088

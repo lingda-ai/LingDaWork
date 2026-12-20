@@ -201,6 +201,8 @@ scrape_configs:
 
 不要把令牌放进 URL 查询参数或提交到仓库；Compose 通过 `LINGDAWORK_METRICS_TOKEN` 环境变量注入，Kubernetes 建议从 Secret 注入同名变量。
 
+Helm 部署如果已安装 Prometheus Operator，可打开 `metrics.serviceMonitor.enabled=true`，并让 `metrics.existingSecret` 指向同一个令牌 Secret；chart 会创建 `ServiceMonitor`，抓取 `/api/metrics`。没有 CRD 时保持关闭，避免 `helm upgrade` 因未知资源失败。
+
 反向代理要放行 WebSocket，并把读超时设到至少 3600s；否则长对话和远程桌面会随机断开。
 
 ## 6. 常见故障
