@@ -76,10 +76,13 @@ RUN NODE_ENV=production NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_
 # ---------------------------------------------------------------------------
 FROM python:3.12-slim AS runtime
 
-LABEL maintainer="OrcaKit Team"
+LABEL maintainer="LingDa"
 LABEL org.opencontainers.image.title="LingDaWork"
 LABEL org.opencontainers.image.description="Smarter self-hosted AI assistant — multi-user, multi-agent."
-LABEL org.opencontainers.image.source="https://github.com/TencentCloud/orca"
+LABEL org.opencontainers.image.source="https://gitee.com/linzhengtong/LingDaWork-Community"
+LABEL org.opencontainers.image.url="https://gitee.com/linzhengtong/LingDaWork-Community"
+LABEL org.opencontainers.image.documentation="https://gitee.com/linzhengtong/LingDaWork-Community#readme"
+LABEL org.opencontainers.image.vendor="LingDa"
 LABEL org.opencontainers.image.licenses="MIT"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
