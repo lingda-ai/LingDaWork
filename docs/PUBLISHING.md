@@ -36,6 +36,26 @@ uv build
 
 配置完成后，推送 `v*` 标签或手动运行 `publish-pypi` workflow，即可构建并发布到 PyPI。
 
+### 已实际验证的失败模式
+
+2026-12-20 手动触发 `publish-pypi`（run `50570868382`）时，构建 job 成功，发布 job 在 `pypa/gh-action-pypi-publish` 步骤失败：
+
+```text
+invalid-publisher: valid token, but no corresponding publisher
+(Publisher with matching claims was not found)
+```
+
+OIDC claims 已确认匹配：
+
+```text
+repository: lingda-ai/LingDaWork
+repository_owner: lingda-ai
+workflow_ref: lingda-ai/LingDaWork/.github/workflows/publish-pypi.yml@refs/heads/main
+environment: pypi
+```
+
+这说明 GitHub 侧 OIDC 正常，缺的是 PyPI 侧的 pending publisher。先在 PyPI 添加上述 Trusted Publisher，再重跑同一 workflow；不需要改代码，也不需要长期 token。
+
 ## 3. 手工发布（备用）
 
 如果暂时没有配置 Trusted Publishing，可以在本地使用 PyPI API token：
@@ -43,7 +63,7 @@ uv build
 ```bash
 uv build
 TWINE_USERNAME=__token__ TWINE_PASSWORD='<pypi-api-token>' \
-  uv run twine upload dist/*
+  uvx twine upload dist/*
 ```
 
 不要把 token 写入仓库、脚本、shell 历史或 Release 说明。建议使用 `~/.pypirc` 的 `password = ...` 或系统钥匙串，并限制文件权限为 `600`。
@@ -69,7 +89,7 @@ GitHub 仅作镜像：
 
 ## 6. 发布后检查
 
-- `pip install` 与 `uv sync` 两条安装路径。
+- `pip install` 与 `uv sync` 两条安装路径。`0.1.0` 已在干净 venv 中从 wheel 安装，`lingdawork --version`、`init`、`run`、`/api/health` 均通过。
 - `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
 - Gitee/GitHub 首页图片、README、LICENSE、NOTICE、TRADEMARK、SECURITY 可访问。
 - PyPI 项目页、版本页、文件校验和。
