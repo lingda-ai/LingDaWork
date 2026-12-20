@@ -411,7 +411,7 @@ OpenAI 兼容 API、DashScope（千问）、Ollama 等预设 — 在控制台或
 
 <p align="center">
   <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-chat-zh.png" alt="LingDaWork Web 控制台" width="800" />
-  <br /><sub>界面示意图，实际界面以运行版本为准；首发后将替换为实机截图。</sub>
+  <br /><sub>截图来自 LingDaWork 0.1.0 本地实际运行；模型供应商在管理控制台配置。</sub>
 </p>
 
 - **对话** — 与专家 / 团队实时聊天

@@ -415,7 +415,7 @@ After `lingdawork run`, open **http://127.0.0.1:8088**.
 
 <p align="center">
   <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-chat.png" alt="LingDaWork Web Dashboard" width="800" />
-  <br /><sub>UI illustration. The shipped interface may differ; screenshots will be refreshed after the first release.</sub>
+  <br /><sub>Screenshot from LingDaWork 0.1.0 running locally. Model providers are configured in the admin console.</sub>
 </p>
 
 - **Chat** — real-time conversation with experts and teams
