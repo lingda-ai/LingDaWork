@@ -64,6 +64,7 @@ help:
 	@echo "  lint             Ruff check + format check (src, tests)"
 	@echo "  boundary-check   Reject private edition code in the public repo"
 	@echo "  release-check    Audit brand assets and public URLs before a public release"
+	@echo "  release-verify-channels  Verify Gitee, GitHub, GHCR, Helm and PyPI"
 	@echo "  format           Ruff auto-fix + format (src, tests)"
 	@echo "  typecheck        mypy --strict src/lingdawork"
 	@echo "  test             pytest -m \"not live\""
@@ -227,6 +228,11 @@ boundary-check:
 release-check:
 	@echo "[release-check] Public release must not ship upstream brand assets..."
 	$(PYTHON) scripts/check_release_assets.py
+
+.PHONY: release-verify-channels
+release-verify-channels:
+	@echo "[release-verify-channels] Checking public distribution channels..."
+	uv run python scripts/verify_release_channels.py
 
 .PHONY: release-check-strict
 release-check-strict:

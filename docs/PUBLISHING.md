@@ -122,6 +122,14 @@ GitHub 仅作镜像：
 
 ## 8. 发布后检查
 
+先跑渠道核验，逐项确认 Gitee、GitHub、GHCR、Helm 与 PyPI：
+
+```bash
+make release-verify-channels
+```
+
+PyPI 未配置时会显示 `PENDING`；配置 Trusted Publisher 并发布后应变为 `OK`。需要把 PyPI 缺失当作失败时加 `--strict`。
+
 - `pip install` 与 `uv sync` 两条安装路径。`0.1.0` 已在干净 venv 中从 wheel 安装，`lingdawork --version`、`init`、`run`、`/api/health` 均通过。
 - `lingdawork --version`、`lingdawork init`、`lingdawork run` 冒烟。
 - Gitee/GitHub 首页图片、README、LICENSE、NOTICE、TRADEMARK、SECURITY 可访问。
