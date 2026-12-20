@@ -22,7 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VARIANT: ${{ inputs.variant || 'lite' }}
+      VARIANT: ${{ github.event.inputs.variant || 'lite' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -71,3 +71,40 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha,scope=lingdawork-${{ env.VARIANT }}
           cache-to: type=gha,mode=max,scope=lingdawork-${{ env.VARIANT }}
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull image
+        run: docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite
+
+      - name: Version check
+        run: docker run --rm ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite lingdawork --version
+
+      - name: Boot and health check
+        run: |
+          set -eu
+          NAME=lingdawork-smoke
+          docker rm -f "$NAME" >/dev/null 2>&1 || true
+          docker run -d --name "$NAME" \
+            -p 18088:8088 \
+            -v /tmp/lingdawork-smoke:/data/.lingdawork \
+            -e HOME=/data \
+            -e LINGDAWORK_DEFAULT_PASSWORD=SmokeTest2026! \
+            ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lingdawork:lite
+          ok=0
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:18088/api/health; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs "$NAME" || true
+          docker rm -f "$NAME" >/dev/null 2>&1 || true
+          test "$ok" = 1
