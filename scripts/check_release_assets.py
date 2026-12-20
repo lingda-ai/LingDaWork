@@ -196,7 +196,12 @@ def _notice(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     if "derivative work of Octop" not in text:
         findings.append(Finding("blocker", "NOTICE", "missing Octop derivative notice"))
-    if "must be replaced" not in text:
+    brand_replacement = (
+        "must be replaced",
+        "replaces them with original",
+        "replaced with original",
+    )
+    if not any(marker in text for marker in brand_replacement):
         findings.append(Finding("blocker", "NOTICE", "missing brand-asset replacement requirement"))
     return findings
 
