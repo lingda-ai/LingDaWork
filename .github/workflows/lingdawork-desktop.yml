@@ -449,6 +449,10 @@ jobs:
     # attach_from_run skips the package jobs. A plain success check then skips
     # this reusable workflow even after the release job itself succeeded.
     if: ${{ always() && needs.release.result == 'success' }}
+    # COS is an optional mirror. Without repository secrets the reusable
+    # workflow fails by design, but the GitHub Release assets are already live;
+    # keep the package run green instead of failing on an unconfigured mirror.
+    continue-on-error: true
     uses: ./.github/workflows/upload-release-cos.yml
     with:
       tag: ${{ needs.release.outputs.tag }}
