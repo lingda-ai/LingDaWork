@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **This repository is archived. The main repository has moved to [github.com/lingdawork/LingDaWork](https://github.com/lingdawork/LingDaWork).**
+> Install, upgrade and release instructions there supersede this page; Gitee /  references here are historical.
+
 <p align="center">
   <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-banner.png" alt="LingDaWork Banner" width="600" />
 </p>
