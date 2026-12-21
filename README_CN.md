@@ -1,6 +1,6 @@
 > [!IMPORTANT]
 > **本仓库已停止开发，仅作存档。主仓已迁至 [github.com/lingdawork/LingDaWork](https://github.com/lingdawork/LingDaWork)。**
-> 安装、升级与发布请以新仓为准；本页中的 Gitee /  地址均为历史地址。
+> 安装、升级与发布请以新仓为准；本页中的 Gitee 与 `ghcr.io/lingda-ai` 地址均为历史地址。
 
 <p align="center">
   <img src="https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/docs/assets/readme-banner-zh.png" alt="LingDaWork Banner" width="600" />
