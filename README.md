@@ -36,7 +36,7 @@ Chat through the Web Dashboard, Feishu, DingTalk, QQ, WeChat, Telegram, Discord,
 
 > **Derivative notice**: LingDaWork is developed by [LingDa](https://gitee.com/linzhengtong/LingDaWork-Community) on top of Tencent Cloud's open-source [Octop](https://github.com/TencentCloud/Octop) (MIT License). The original copyright notice is retained in [LICENSE](LICENSE) and [NOTICE](NOTICE). The agent runtime keeps using the upstream octop-harness / octop-memory / octop-gateway / octop-browser libraries.
 
-> **Editions**: this repository is the MIT community edition. The commercial enterprise edition (multi-tenant, SAML/SCIM, resource ACL, audit export, DLP, HA) is a separate private package built on the same core. See [docs/editions.md](docs/editions.md) for the boundary.
+> **Editions**: this repository is the MIT community edition. The commercial enterprise edition (multi-tenant, tenant-bound SAML/OIDC, SCIM, resource ACL, audit export) is a separate private package built on the same core. DLP and HA worker adapters are on the roadmap, not current paid commitments. See [docs/editions.md](docs/editions.md) for the boundary.
 
 ## ✨ Highlights
 

@@ -7,7 +7,7 @@ LingDaWork ships two editions from one core codebase.
 | License | MIT | Commercial |
 | Repository | `LingDaWork-Community` (public) | `LingDaWork-Enterprise` (private) |
 | Tenancy | Single tenant (`default`) | Multi-tenant, departments, tenant admins |
-| Identity | OIDC, LDAP, TOTP, Passkey | + SAML, SCIM, group mapping |
+| Identity | OIDC, LDAP, TOTP, Passkey | + tenant-bound SAML/OIDC, SCIM, group mapping |
 | Permissions | Role + ownership checks | + resource ACL, department scope |
 | Audit | Basic `audit_log` | + hash chain, export, SIEM |
 | Data protection | — | DLP/classification, KMS/BYOK, 国密（路线图） |
@@ -25,7 +25,7 @@ community image does not contain the enterprise package.
 pip install lingdawork-0.1.0-py3-none-any.whl
 
 # Enterprise (private wheel delivered with the contract; not on PyPI)
-pip install lingdawork-enterprise-0.1.0.dev0-py3-none-any.whl
+pip install lingdawork-enterprise-0.1.1.dev0-py3-none-any.whl
 ```
 
 The core exposes generic hooks: `tenant_resolver`, `authorizer`, `audit_sink`,
