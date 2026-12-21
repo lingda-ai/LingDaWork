@@ -329,8 +329,8 @@ Any Docker / Python 3.12 host works: use `deploy/docker/docker-compose.yml`, or 
 
 | Method | Platform | Description |
 |--------|----------|-------------|
-| Remote one-liner | macOS / Linux | `curl …/lingdawork/install.sh \| bash` |
-| Remote one-liner | Windows | `irm …/lingdawork/install.ps1 \| iex` or `install.bat` |
+| Remote one-liner | macOS / Linux | `curl -fsSL https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.sh \| bash` |
+| Remote one-liner | Windows | `irm https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.ps1 \| iex` or `install.bat` |
 | Local script | macOS / Linux | `bash scripts/install.sh` |
 | Local script | Windows | `scripts\install.bat` or `install.ps1` |
 | PyPI (pending) | Any | Install the wheel from the GitHub Release for now; after publication, `pip install lingdawork` (optional extras such as `local-embedding`) |

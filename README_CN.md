@@ -327,8 +327,8 @@ docker run -d \
 
 | 方式 | 平台 | 说明 |
 |------|------|------|
-| 远程一键安装 | macOS / Linux | `curl …/lingdawork/install.sh \| bash` |
-| 远程一键安装 | Windows | `irm …/lingdawork/install.ps1 \| iex` 或 `install.bat` |
+| 远程一键安装 | macOS / Linux | `curl -fsSL https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.sh \| bash` |
+| 远程一键安装 | Windows | `irm https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.ps1 \| iex` 或 `install.bat` |
 | 本地脚本 | macOS / Linux | `bash scripts/install.sh` |
 | 本地脚本 | Windows | `scripts\install.bat` 或 `install.ps1` |
 | PyPI（待发布） | 全平台 | 当前从 GitHub Release 下载 wheel 安装；发布后使用 `pip install lingdawork`（可选 extras 如 `local-embedding`） |

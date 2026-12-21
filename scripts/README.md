@@ -10,8 +10,8 @@
 
 | 平台 | 命令 |
 |------|------|
-| macOS / Linux | `curl -fsSL https://download.lingdawork.com/lingdawork/scripts/install.sh \| bash` |
-| Windows (PowerShell) | `irm https://download.lingdawork.com/lingdawork/scripts/install.ps1 \| iex` |
+| macOS / Linux | `curl -fsSL https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.sh \| bash` |
+| Windows (PowerShell) | `irm https://gitee.com/linzhengtong/LingDaWork-Community/raw/main/scripts/install.ps1 \| iex` |
 | Windows (cmd) | 下载 `…/lingdawork/scripts/install.bat` 后运行，或使用下方本地脚本 |
 
 ### 本地脚本（仓库内）
